@@ -565,14 +565,14 @@ def test_param_order_on_circuit(N: int, state: bool):
                                      state=state, n_qubit=N)
 
     print("\n" + "="*70)
-    print(f"TEST ordine parametri sul circuito | N={N} | state={'PHASE' if state else 'MODULO'}")
-    print(f"Numero RZ nel tape: {len(rz_measured)}")
+    print(f"TEST parameter order on the circuit | N={N} | state={'PHASE' if state else 'MODULO'}")
+    print(f"Number of RZ in the tape: {len(rz_measured)}")
     print("-"*70)
 
     if state:
         expected = expected_rz_labels_for_zblock(N)  # all the RZ of the largest block
         # In phase mode the Z_N block should use exactly (2^N-1) RZ
-        print(f"Atteso (count): {len(expected)}  | Misurato (count): {len(rz_measured)}")
+        print(f"Expected (count): {len(expected)}  | Measured (count): {len(rz_measured)}")
         ok_len = (len(expected) == len(rz_measured))
         ok_seq = ok_len and all(int(round(a)) == e for a, e in zip(rz_measured, expected))
 
@@ -581,14 +581,14 @@ def test_param_order_on_circuit(N: int, state: bool):
             # compact print of the first mismatch
             for k, (a, e) in enumerate(zip(rz_measured, expected)):
                 if int(round(a)) != e:
-                    print(f"Mismatch k={k}: misurato RZ({a}) vs atteso RZ({e})")
+                    print(f"Mismatch k={k}: measured RZ({a}) vs expected RZ({e})")
                     break
         else:
-            print("Sequenza RZ corrisponde all'ordine atteso (label).")
+            print("RZ sequence matches the expected order (labels).")
 
         # print the first rows for manual inspection
         show = min(20, len(expected))
-        print("\nPrime righe (k | misurato | atteso):")
+        print("\nFirst rows (k | measured | expected):")
         for k in range(show):
             print(f"{k:>3} | {int(round(rz_measured[k])):>4} | {expected[k]:>4}")
 
@@ -601,22 +601,22 @@ def test_param_order_on_circuit(N: int, state: bool):
             measured_n = [int(round(x)) for x in rz_measured[idx: idx+m]]
             ok = (measured_n == expected_n)
 
-            print(f"\nBlocchetto n={n}: attesi {m} RZ | ok={ok}")
+            print(f"\nBlock n={n}: expected {m} RZ | ok={ok}")
             if not ok:
                 # show the mismatch
                 for k, (a, e) in enumerate(zip(measured_n, expected_n)):
                     if a != e:
-                        print(f"  Mismatch k={k}: misurato {a} vs atteso {e}")
+                        print(f"  Mismatch k={k}: measured {a} vs expected {e}")
                         break
             else:
                 # show the first 8 for confirmation
                 show = min(8, m)
-                print("  prime:", list(zip(measured_n[:show], expected_n[:show])))
+                print("  first:", list(zip(measured_n[:show], expected_n[:show])))
 
             idx += m
 
-        print(f"\nTotale RZ consumati nei blocchi n=2-{n}, N: {idx}")
-        print("Nota: qui stiamo confrontando solo la parte 'diagonale Z' (RZ).")
+        print(f"\nTotal RZ consumed in the blocks n=2-{n}, N: {idx}")
+        print("Note: only the 'Z-diagonal' part (RZ) is compared here.")
 
 
 

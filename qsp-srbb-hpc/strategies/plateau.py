@@ -243,7 +243,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 		try:
 			b = b_from_theta_level(theta_vector, l)
 		except IndexError:
-			print(f"ERRORE: theta_vector troppo corto per generare il livello l={l}")
+			print(f"ERROR: theta_vector too short to generate level l={l}")
 			break
 
 		diag_vals = np.exp(1j * b)
@@ -282,7 +282,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 		trained_total_params = [2 * theta_vector[0]]
 
 		for l in range(1, N):
-			print("MODULO TRAINING LEVEL: ", l+1)
+			print("MODULUS TRAINING LEVEL: ", l+1)
 			args_k = copy.deepcopy(args)
 			args_k.n_qubits = l+1
 			device = config.set_device(l+1, args.device)
@@ -316,7 +316,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 
 		if args.state:
 			print("\n" + "="*30 + " PHASE TRAINING " + "="*30)
-			print(f"Livello N={args.n_qubits} [Z-factor su {args.n_qubits} qubits]")
+			print(f"Level N={args.n_qubits} [Z-factor for {args.n_qubits} qubits]")
 
 			# remove the mean global phase to stay in SU(2^n)
 			b1, g0, alpha_total = b_from_state_phases_mean(state)
@@ -573,7 +573,7 @@ def training(X_train, Y_ideal, dir, x_max, device, circuit, pathName, state, arg
 
 		if patience_counter >= patience:
 			current_lr = max(current_lr / 10.0, min_lr)
-			print(f"\n*** Plateau rilevato (Patience={patience}). Riduzione LR a {current_lr:.2e} ***\n")
+			print(f"\n*** Plateau detected (Patience={patience}). Reducing LR to {current_lr:.2e} ***\n")
 
 			if args.opt=='Adam':
 				opt=qml.AdamOptimizer(stepsize=current_lr)

@@ -225,12 +225,12 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 		X_train_tmp,X_test_tmp=create_dataset(args)
 		X_train_k.append(X_train_tmp)
 		X_test_k.append(X_test_tmp)
-		print(f"Livello {l}: Dimensione Device={l+1}, Lunghezza Dato={len(X_train_tmp[0])}")
+		print(f"Level {l}: Device Dimension={l+1}, Data Length={len(X_train_tmp[0])}")
 
 		try:
 			b = b_from_theta_level(theta_vector, l)
 		except IndexError:
-			print(f"ERRORE: theta_vector troppo corto per generare il livello l={l}")
+			print(f"ERROR: theta_vector too short to generate level l={l}")
 			break
 
 		diag_vals = np.exp(1j * b)
@@ -238,12 +238,12 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 		matrix_k.append(matrix_l)
 
 		if debug.DEBUG_LEVELS_MATRICES:
-			print(f"\n" + "="*30 + f" LIVELLO l={l+1} [UCG su {l+1} qubits] " + "="*30)
+			print(f"\n" + "="*30 + f" Level l={l+1} [UCG on {l+1} qubits] " + "="*30)
 			det = np.prod(diag_vals)
-			print(f"Dimensione b: {len(b)} -> Matrice {matrix_l.shape}")
-			print(f"Determinante: {det:.5f}")
+			print(f"Size b: {len(b)} -> Matrix {matrix_l.shape}")
+			print(f"Determinant: {det:.5f}")
 
-			print("Matrice:")
+			print("Matrix:")
 			print(matrix_l)
 
 		current_y_ideal = [
@@ -254,12 +254,12 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 		y_ideal_k.append(current_y_ideal)
 
 		if debug.DEBUG_LEVELS_MATRICES:
-			print(f"-> Calcolato y_ideal per livello {l}. Samples processati: {len(current_y_ideal)}")
-			print(f"\n" + "="*30 + f" VERIFICA ALGEBRICA " + "="*30)
+			print(f"-> Calculated y_ideal for level {l}. Processed samples: {len(current_y_ideal)}")
+			print(f"\n" + "="*30 + f" ALGEBRAIC VERIFICATION " + "="*30)
 			ok, stats = check_y_ideal_density(X_train_k[l-1], y_ideal_k[l-1], matrix_l)
-			print(f"Livello {l+1} ok={ok} stats={stats}")
+			print(f"Level {l+1} ok={ok} stats={stats}")
 
-	print("\nGenerazione livelli completata.")
+	print("\nTarget levels generation completed.")
 
 	x_max=2**(args.n_qubits-1)-1 # number of ProdT_factors and M_factors of the Z block
 
@@ -270,7 +270,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 		trained_total_params = [2 * theta_vector[0]]
 
 		for l in range(1, N):
-			print("MODULO TRAINING LEVEL: ", l+1)
+			print("MODULUS TRAINING LEVEL: ", l+1)
 			args_k = copy.deepcopy(args)
 			args_k.n_qubits = l+1
 			device = config.set_device(l+1, args.device)
@@ -309,7 +309,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 
 		if args.state:
 			print("\n" + "="*30 + " PHASE TRAINING " + "="*30)
-			print(f"Livello N={args.n_qubits} [Z-factor su {args.n_qubits} qubits]")
+			print(f"Level N={args.n_qubits} [Z-factor for {args.n_qubits} qubits]")
 
 			# remove the mean global phase to stay in SU(2^n)
 			b1, g0, alpha_total = b_from_state_phases_mean(state)
@@ -318,19 +318,19 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 
 			if debug.DEBUG_LEVELS_MATRICES:
 				det_phase = np.prod(np.diag(SU_phase_target))
-				print(f"Determinante SU_phase_target: {det_phase:.5f}")
+				print(f"Determinant SU_phase_target: {det_phase:.5f}")
 
 			ideal_module_name = f'circuits.ideal_circuitN{args.n_qubits}'
 			ideal_module = importlib.import_module(ideal_module_name)
 			circuit_func = getattr(ideal_module, "random")
 
-			print("Evoluzione di X_train per generare y_ideal_phase...")
+			print("Evolving X_train to generate y_ideal_phase...")
 			y_ideal_phase = [
 				circuit_func(device_tot, args.n_qubits)(x, SU_phase_target, args.device)
 				for x in X_train
 			]
 
-			print("Avvio training della rete per le fasi...")
+			print("Starting QNN training for the phase components...")
 			params_phase, cost_phase, SU_approx_phase, rot_count_phase = training(
 				X_train, y_ideal_phase, dir, x_max, device_tot, c, pathName,
 				True, args, IS, index
@@ -342,25 +342,25 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 
 			# restore the global phase
 			U_approx_phase = SU_approx_phase * np.exp(1j * alpha_total)
-			print(f"Fase globale ({alpha_total:.5f} rad) ripristinata in U_approx_phase.")
+			print(f"Global phase ({alpha_total:.5f} rad) restored in U_approx_phase.")
 
 			final_generated_state = U_approx_phase @ generated_state_moduli
 
-		print("\n" + "="*30 + " METRICHE FINALI DI VALUTAZIONE " + "="*30)
+		print("\n" + "="*30 + " FINAL EVALUATION METRICS " + "="*30)
 
 		generated_moduli = np.abs(final_generated_state)
 		generated_moduli_normalized = generated_moduli / np.linalg.norm(generated_moduli)
 		fidelity_moduli = np.abs(np.vdot(target_moduli, generated_moduli_normalized))**2
-		print(f"1 - fidelity_moduli (errore sulla sola ampiezza): {1 - fidelity_moduli:.16e}")
+		print(f"1 - fidelity_moduli (amplitude-only error): {1 - fidelity_moduli:.16e}")
 
 		if args.state:
 			fidelity_totale = np.abs(np.vdot(state, final_generated_state))**2
-			print(f"1 - fidelity_totale (errore sullo stato complesso): {1 - fidelity_totale:.16e}")
+			print(f"1 - total fidelity (complex state error): {1 - fidelity_totale:.16e}")
 
 		rho = np.outer(state, np.conj(state))
 		sigma = np.outer(final_generated_state, np.conj(final_generated_state))
 
-		print(f"\n" + "="*30 + f" VERIFICA MATRICI DENSITA' " + "="*30)
+		print(f"\n" + "="*30 + f" DENSITY MATRIX VERIFICATION " + "="*30)
 
 		tr_rho = np.trace(rho)
 		tr_sigma = np.trace(sigma)

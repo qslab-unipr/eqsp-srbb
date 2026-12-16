@@ -243,7 +243,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 		try:
 			b = b_from_theta_level(theta_vector, l)
 		except IndexError:
-			print(f"ERRORE: theta_vector troppo corto per generare il livello l={l}")
+			print(f"ERROR: theta_vector too short to generate level l={l}")
 			break
 
 		diag_vals = np.exp(1j * b)
@@ -282,7 +282,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 		trained_total_params = [2 * theta_vector[0]]
 
 		for l in range(1, N):
-			print("MODULO TRAINING LEVEL: ", l+1)
+			print("MODULUS TRAINING LEVEL: ", l+1)
 			args_k = copy.deepcopy(args)
 			args_k.n_qubits = l+1
 			device = config.set_device(l+1, args.device)
@@ -304,7 +304,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 
 			traccia = np.trace(np.dot(np.conj(target_matrix).T, U_approx))
 			gate_fidelity = np.abs(traccia) / (2**args_k.n_qubits)
-			print(f">>> Errore UCG Livello {l+1} (1 - Gate Fidelity): {1 - gate_fidelity:.16e} <<<")
+			print(f">>> UCG error, level {l+1} (1 - Gate Fidelity): {1 - gate_fidelity:.16e} <<<")
 
 		device_tot = config.set_device(N, args.device)
 		SU_total_approx = qml.matrix(USC.make_total_circuit_qnode(device_tot, args.n_qubits))(trained_total_params, x_max, rot_count, [], [], initial_state, False, target_level=args.n_qubits, pure_diagonal=False)
@@ -321,7 +321,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 
 		if args.state:
 			print("\n" + "="*30 + " PHASE TRAINING " + "="*30)
-			print(f"Livello N={args.n_qubits} [Z-factor su {args.n_qubits} qubits]")
+			print(f"Level N={args.n_qubits} [Z-factor for {args.n_qubits} qubits]")
 
 			# remove the mean global phase to stay in SU(2^n)
 			b1, g0, alpha_total = b_from_state_phases_mean(state)
@@ -349,7 +349,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 
 			traccia_phase = np.trace(np.dot(np.conj(SU_phase_target).T, SU_approx_phase))
 			gate_fidelity_phase = np.abs(traccia_phase) / (2**args.n_qubits)
-			print(f">>> Errore UCG FASE (1 - Gate Fidelity): {1 - gate_fidelity_phase:.16e} <<<")
+			print(f">>> UCG error, PHASE (1 - Gate Fidelity): {1 - gate_fidelity_phase:.16e} <<<")
 
 			# restore the global phase
 			U_approx_phase = SU_approx_phase * np.exp(1j * alpha_total)
@@ -443,7 +443,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 
 		img_path = os.path.join(img_dir, f"circuito_finale_{index}.png")
 		plt.savefig(img_path, bbox_inches="tight")
-		print(f"Circuito salvato correttamente in: {img_path}")
+		print(f"Circuit saved to: {img_path}")
 
 	if start_time is not None:
 		elapsed = int(time.time() - start_time)

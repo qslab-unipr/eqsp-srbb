@@ -192,7 +192,8 @@ grep -h "Elapsed" results/sequential/phase/eqsp_srbb_phase_6.o*
 ## Reference results
 
 `results/` contains the outputs of the experiments above. User names and home paths were replaced by `<user>` and conda
-environment names by `<env>`; nothing else was changed.
+environment names by `<env>`; nothing else was changed. Some messages in the SLURM logs are in Italian: the code
+printed them in that language when the runs were made.
 
 | folder | content |
 |---|---|

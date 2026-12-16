@@ -177,7 +177,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
         try:
             b = b_from_theta_level(theta_vector, l)
         except IndexError:
-            print(f"ERRORE: theta_vector troppo corto per generare il livello l={l}")
+            print(f"ERROR: theta_vector too short to generate level l={l}")
             break
 
         diag_vals = np.exp(1j * b)
@@ -213,7 +213,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 
         for l in range(1, N):
             print(f"\n=======================================================")
-            print(f"MODULO TRAINING LEVEL: {l+1} (CURRICULUM LEARNING)")
+            print(f"MODULUS TRAINING LEVEL: {l+1} (CURRICULUM LEARNING)")
             print(f"=======================================================")
             args_k = copy.deepcopy(args)
             args_k.n_qubits = l+1
@@ -234,7 +234,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
                 b_masked[:size] = b_full[:size]
 
                 target_matrix_masked = np.diag(np.exp(1j * b_masked))
-                print("Diagonale Target Masked:")
+                print("Masked target diagonal:")
                 print(np.diag(target_matrix_masked))
 
                 ideal_module_name = f'circuits.ideal_circuitN{l+1}'
@@ -269,7 +269,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
 
             traccia = np.trace(np.dot(np.conj(target_matrix_full).T, U_approx))
             gate_fidelity = np.abs(traccia) / (2**args_k.n_qubits)
-            print(f"\nGate Fidelity Finale (Z-factor vs U_ideal): {gate_fidelity:.16f}")
+            print(f"\nFinal Gate Fidelity (Z-factor vs U_ideal): {gate_fidelity:.16f}")
 
         device_tot = config.set_device(N, args.device)
         SU_total_approx = qml.matrix(USC.make_total_circuit_qnode(device_tot, args.n_qubits))(trained_total_params, x_max, rot_count, [], [], initial_state, False, target_level=args.n_qubits, pure_diagonal=False)
@@ -305,7 +305,7 @@ def eval(c, ideal_module, args, index, device, U_approxIS = None, initial_state 
                 b_masked[:size] = b1[:size]
 
                 SU_phase_target_masked = np.diag(np.exp(1j * b_masked))
-                print("Diagonale Phase Target Masked:")
+                print("Masked phase target diagonal:")
                 print(np.diag(SU_phase_target_masked))
 
                 print("Evolving X_train to generate y_ideal_phase...")
