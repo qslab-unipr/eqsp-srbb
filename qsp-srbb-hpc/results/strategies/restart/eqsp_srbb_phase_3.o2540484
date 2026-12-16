@@ -1,0 +1,188 @@
+Running configs/state_config_phase_3.py, repetition 12
+Start: 2026-08-16 16:41:10
+Namespace(run_name='run_esperimento_3', epochs=50, batch_size=64, lr=0.01, opt='Adam', loss='fidelity', num_samples=1000, test_size=500, num_layer=1, only_test=False, device='sim', n_qubits=3, path='/hpc/home/<user>/dqsp_srbb/resultsNew/', state_config='configs/state_config_phase_3.py', rep_index=12, state=True, initial_state='zero')
+Device:  <default.qubit device (wires=3) at 0x7f828db36b90>
+
+=== TARGET STATE COMPONENTS ===
+|000>  amp=+9.117106e-02+2.906300e-01j   |amp|=3.045948e-01   phase=+1.266817 rad
+|001>  amp=-8.377107e-02-4.114404e-02j   |amp|=9.332965e-02   phase=-2.685051 rad
+|010>  amp=+3.459039e-01-5.023091e-01j   |amp|=6.098885e-01   phase=-0.967744 rad
+|011>  amp=-4.021814e-01-2.156686e-01j   |amp|=4.563582e-01   phase=-2.649370 rad
+|100>  amp=+4.355216e-02-4.545217e-02j   |amp|=6.294991e-02   phase=-0.806742 rad
+|101>  amp=+2.712128e-01+4.370809e-01j   |amp|=5.143891e-01   phase=+1.015433 rad
+|110>  amp=-1.313604e-01+5.875734e-02j   |amp|=1.439027e-01   phase=+2.720987 rad
+|111>  amp=-3.698042e-02+1.662843e-01j   |amp|=1.703467e-01   phase=+1.789628 rad
+
+=== THETA VECTOR FROM BST (FULL) ===
+[0.599 1.175 0.406 0.297 0.642 1.449 0.869]
+
+=== THETA VECTOR GROUPED BY LEVEL ===
+level 0: theta0 = +5.994e-01  (single Ry)
+level 1: thetas[1:2] (len=2) = [1.175 0.406]
+level 2: thetas[3:6] (len=4) = [0.297 0.642 1.449 0.869]
+
+=== CLASSICAL PRECOMPUTATION: UCG (UCRy) levels for moduli ===
+
+--- Level l=1  [UCG (UCRy) on 2 qubits] ---
+b (len=4): [-1.175  1.175 -0.406  0.406]
+
+--- Level l=2  [UCG (UCRy) on 3 qubits] ---
+b (len=8): [-0.297  0.297 -0.642  0.642 -1.449  1.449 -0.869  0.869]
+Level 1: Device Dimension=2, Data Length=4
+
+============================== Level l=2 [UCG on 2 qubits] ==============================
+Size b: 4 -> Matrix (4, 4)
+Determinant: 1.00000+0.00000j
+Matrix:
+[[0.386-0.923j 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.386+0.923j 0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.919-0.395j 0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.919+0.395j]]
+-> Calculated y_ideal for level 1. Processed samples: 1000
+
+============================== ALGEBRAIC VERIFICATION ==============================
+Level 2 ok=True stats={'max_abs': np.float64(1.143885064178453e-16), 'max_fro': np.float64(1.5958861808016026e-16)}
+Level 2: Device Dimension=3, Data Length=8
+
+============================== Level l=3 [UCG on 3 qubits] ==============================
+Size b: 8 -> Matrix (8, 8)
+Determinant: 1.00000+0.00000j
+Matrix:
+[[0.956-0.293j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.956+0.293j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.801-0.599j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.801+0.599j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.121-0.993j 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.121+0.993j 0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.645-0.764j 0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.645+0.764j]]
+-> Calculated y_ideal for level 2. Processed samples: 1000
+
+============================== ALGEBRAIC VERIFICATION ==============================
+Level 3 ok=True stats={'max_abs': np.float64(1.1326481099635076e-16), 'max_fro': np.float64(1.3691073988656994e-16)}
+
+Target levels generation completed.
+MODULO TRAINING LEVEL:  2
+EPOCH: 0 | cost: 6.27422386e-01
+EPOCH: 1 | cost: 5.85002990e-01
+EPOCH: 2 | cost: 5.14419077e-01
+EPOCH: 3 | cost: 4.19173149e-01
+EPOCH: 4 | cost: 3.17266951e-01
+EPOCH: 5 | cost: 2.27631688e-01
+EPOCH: 6 | cost: 1.59014262e-01
+EPOCH: 7 | cost: 1.09097296e-01
+EPOCH: 8 | cost: 7.24538350e-02
+EPOCH: 9 | cost: 4.59087714e-02
+EPOCH: 10 | cost: 2.75878329e-02
+EPOCH: 11 | cost: 1.56265009e-02
+EPOCH: 12 | cost: 8.27257633e-03
+EPOCH: 13 | cost: 4.05251029e-03
+EPOCH: 14 | cost: 1.81451090e-03
+EPOCH: 15 | cost: 7.31047358e-04
+--- Controllo Epoca 15 | Gate Fidelity Attuale: 0.999742 ---
+!!! MINIMO LOCALE RILEVATO (Fidelity < 0.9999). INTERROMPO E RICHIEDO RESTART !!!
+
+--- TENTATIVO DI RESTART 1/5 PER IL LIVELLO 2 ---
+Generazione di un nuovo dataset (X_train) e ricalcolo etichette ideali...
+EPOCH: 0 | cost: 7.69172899e-01
+EPOCH: 1 | cost: 7.39334030e-01
+EPOCH: 2 | cost: 6.99578346e-01
+EPOCH: 3 | cost: 6.49729714e-01
+EPOCH: 4 | cost: 5.82154823e-01
+EPOCH: 5 | cost: 4.86184118e-01
+EPOCH: 6 | cost: 3.73919116e-01
+EPOCH: 7 | cost: 2.70958831e-01
+EPOCH: 8 | cost: 1.90758378e-01
+EPOCH: 9 | cost: 1.31549524e-01
+EPOCH: 10 | cost: 8.79514842e-02
+EPOCH: 11 | cost: 5.64185066e-02
+EPOCH: 12 | cost: 3.44705446e-02
+EPOCH: 13 | cost: 1.99489218e-02
+EPOCH: 14 | cost: 1.08604040e-02
+EPOCH: 15 | cost: 5.51264497e-03
+--- Controllo Epoca 15 | Gate Fidelity Attuale: 0.997725 ---
+!!! MINIMO LOCALE RILEVATO (Fidelity < 0.9999). INTERROMPO E RICHIEDO RESTART !!!
+
+--- TENTATIVO DI RESTART 2/5 PER IL LIVELLO 2 ---
+Generazione di un nuovo dataset (X_train) e ricalcolo etichette ideali...
+EPOCH: 0 | cost: 4.79311861e-01
+EPOCH: 1 | cost: 4.06194374e-01
+EPOCH: 2 | cost: 3.35217283e-01
+EPOCH: 3 | cost: 2.69901591e-01
+EPOCH: 4 | cost: 2.11655939e-01
+EPOCH: 5 | cost: 1.60739793e-01
+EPOCH: 6 | cost: 1.17708961e-01
+EPOCH: 7 | cost: 8.28794052e-02
+EPOCH: 8 | cost: 5.58986530e-02
+EPOCH: 9 | cost: 3.59572530e-02
+EPOCH: 10 | cost: 2.19492985e-02
+EPOCH: 11 | cost: 1.26364429e-02
+EPOCH: 12 | cost: 6.80938167e-03
+EPOCH: 13 | cost: 3.40303671e-03
+EPOCH: 14 | cost: 1.55934867e-03
+EPOCH: 15 | cost: 6.45673285e-04
+--- Controllo Epoca 15 | Gate Fidelity Attuale: 0.999770 ---
+!!! MINIMO LOCALE RILEVATO (Fidelity < 0.9999). INTERROMPO E RICHIEDO RESTART !!!
+
+--- TENTATIVO DI RESTART 3/5 PER IL LIVELLO 2 ---
+Generazione di un nuovo dataset (X_train) e ricalcolo etichette ideali...
+EPOCH: 0 | cost: 6.34671672e-01
+EPOCH: 1 | cost: 5.70168116e-01
+EPOCH: 2 | cost: 4.96818795e-01
+EPOCH: 3 | cost: 4.21012170e-01
+EPOCH: 4 | cost: 3.47459928e-01
+EPOCH: 5 | cost: 2.79244805e-01
+EPOCH: 6 | cost: 2.18207168e-01
+EPOCH: 7 | cost: 1.65151332e-01
+EPOCH: 8 | cost: 1.20685427e-01
+EPOCH: 9 | cost: 8.49384437e-02
+EPOCH: 10 | cost: 5.74078924e-02
+EPOCH: 11 | cost: 3.71194684e-02
+EPOCH: 12 | cost: 2.28534279e-02
+EPOCH: 13 | cost: 1.33224283e-02
+EPOCH: 14 | cost: 7.30363692e-03
+EPOCH: 15 | cost: 3.73428059e-03
+--- Controllo Epoca 15 | Gate Fidelity Attuale: 0.998464 ---
+!!! MINIMO LOCALE RILEVATO (Fidelity < 0.9999). INTERROMPO E RICHIEDO RESTART !!!
+
+--- TENTATIVO DI RESTART 4/5 PER IL LIVELLO 2 ---
+Generazione di un nuovo dataset (X_train) e ricalcolo etichette ideali...
+EPOCH: 0 | cost: 6.89621379e-01
+EPOCH: 1 | cost: 6.44528807e-01
+EPOCH: 2 | cost: 5.94503477e-01
+EPOCH: 3 | cost: 5.29569130e-01
+EPOCH: 4 | cost: 4.36974872e-01
+EPOCH: 5 | cost: 3.27527468e-01
+EPOCH: 6 | cost: 2.25314505e-01
+EPOCH: 7 | cost: 1.45748283e-01
+EPOCH: 8 | cost: 9.00272605e-02
+EPOCH: 9 | cost: 5.32363097e-02
+EPOCH: 10 | cost: 3.01504385e-02
+EPOCH: 11 | cost: 1.62070147e-02
+EPOCH: 12 | cost: 8.12894643e-03
+EPOCH: 13 | cost: 3.74208636e-03
+EPOCH: 14 | cost: 1.55604442e-03
+EPOCH: 15 | cost: 5.73416752e-04
+--- Controllo Epoca 15 | Gate Fidelity Attuale: 0.999814 ---
+!!! MINIMO LOCALE RILEVATO (Fidelity < 0.9999). INTERROMPO E RICHIEDO RESTART !!!
+
+--- TENTATIVO DI RESTART 5/5 PER IL LIVELLO 2 ---
+Generazione di un nuovo dataset (X_train) e ricalcolo etichette ideali...
+EPOCH: 0 | cost: 4.21355190e-01
+EPOCH: 1 | cost: 3.53812439e-01
+EPOCH: 2 | cost: 2.90822920e-01
+EPOCH: 3 | cost: 2.31742237e-01
+EPOCH: 4 | cost: 1.78529645e-01
+EPOCH: 5 | cost: 1.32657259e-01
+EPOCH: 6 | cost: 9.47830641e-02
+EPOCH: 7 | cost: 6.48854535e-02
+EPOCH: 8 | cost: 4.23836557e-02
+EPOCH: 9 | cost: 2.62855596e-02
+EPOCH: 10 | cost: 1.53839950e-02
+EPOCH: 11 | cost: 8.43482052e-03
+EPOCH: 12 | cost: 4.29382826e-03
+EPOCH: 13 | cost: 2.00705750e-03
+EPOCH: 14 | cost: 8.49430720e-04
+EPOCH: 15 | cost: 3.19565880e-04
+--- Controllo Epoca 15 | Gate Fidelity Attuale: 0.999894 ---
+!!! MINIMO LOCALE RILEVATO (Fidelity < 0.9999). INTERROMPO E RICHIEDO RESTART !!!

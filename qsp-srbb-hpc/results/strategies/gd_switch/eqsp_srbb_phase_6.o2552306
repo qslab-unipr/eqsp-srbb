@@ -1,0 +1,576 @@
+Running configs/state_config_phase_6.py, repetition 11
+Start: 2026-09-08 07:43:43
+Namespace(run_name='run_esperimento_6', epochs=50, batch_size=64, lr=0.01, opt='Adam', loss='fidelity', num_samples=1000, test_size=500, num_layer=1, only_test=False, device='sim', n_qubits=6, path='/hpc/home/<user>/dqsp_srbb/resultsNew/', state_config='configs/state_config_phase_6.py', rep_index=11, state=True, initial_state='zero')
+Device:  <default.qubit device (wires=6) at 0x7f8496402b90>
+
+=== TARGET STATE COMPONENTS ===
+|000000>  amp=+7.476552e-02-9.176203e-02j   |amp|=1.183645e-01   phase=-0.887110 rad
+|000001>  amp=-2.859377e-02+3.182407e-02j   |amp|=4.278289e-02   phase=+2.302779 rad
+|000010>  amp=+8.151506e-02+4.547845e-02j   |amp|=9.334342e-02   phase=+0.508899 rad
+|000011>  amp=-1.024222e-01-9.567002e-02j   |amp|=1.401537e-01   phase=-2.390267 rad
+|000100>  amp=+1.342617e-01-8.010011e-02j   |amp|=1.563401e-01   phase=-0.537914 rad
+|000101>  amp=+1.474217e-01+4.771530e-02j   |amp|=1.549513e-01   phase=+0.313024 rad
+|000110>  amp=+1.577992e-01+9.140560e-02j   |amp|=1.823611e-01   phase=+0.525024 rad
+|000111>  amp=+7.314894e-02-5.606219e-02j   |amp|=9.216147e-02   phase=-0.653922 rad
+|001000>  amp=-1.452803e-01-9.806452e-02j   |amp|=1.752798e-01   phase=-2.547841 rad
+|001001>  amp=-3.163952e-02-3.994422e-02j   |amp|=5.095684e-02   phase=-2.240697 rad
+|001010>  amp=+1.105069e-01-3.289610e-02j   |amp|=1.152993e-01   phase=-0.289330 rad
+|001011>  amp=+1.891490e-01-2.807391e-02j   |amp|=1.912210e-01   phase=-0.147347 rad
+|001100>  amp=-1.365139e-03-5.461524e-02j   |amp|=5.463230e-02   phase=-1.595787 rad
+|001101>  amp=+2.432347e-03-1.949749e-01j   |amp|=1.949901e-01   phase=-1.558322 rad
+|001110>  amp=-3.224178e-02-7.782494e-02j   |amp|=8.423927e-02   phase=-1.963557 rad
+|001111>  amp=-1.594167e-01-4.376045e-02j   |amp|=1.653138e-01   phase=-2.873688 rad
+|010000>  amp=+1.106998e-01-1.372299e-01j   |amp|=1.763137e-01   phase=-0.891999 rad
+|010001>  amp=-5.185046e-02-6.197545e-02j   |amp|=8.080487e-02   phase=-2.267476 rad
+|010010>  amp=+2.390816e-01-2.514089e-02j   |amp|=2.403998e-01   phase=-0.104771 rad
+|010011>  amp=+1.311145e-01+1.342223e-01j   |amp|=1.876343e-01   phase=+0.797110 rad
+|010100>  amp=-2.009416e-02+2.973426e-02j   |amp|=3.588735e-02   phase=+2.165089 rad
+|010101>  amp=+4.932047e-02+7.347017e-02j   |amp|=8.848940e-02   phase=+0.979593 rad
+|010110>  amp=+1.353348e-01+2.343399e-02j   |amp|=1.373487e-01   phase=+0.171456 rad
+|010111>  amp=+9.576252e-02+1.448279e-01j   |amp|=1.736248e-01   phase=+0.986577 rad
+|011000>  amp=+1.742740e-01+7.742551e-02j   |amp|=1.906991e-01   phase=+0.418082 rad
+|011001>  amp=+5.325355e-02-1.829766e-02j   |amp|=5.630937e-02   phase=-0.330958 rad
+|011010>  amp=-2.104612e-01+3.822137e-02j   |amp|=2.139037e-01   phase=+2.961943 rad
+|011011>  amp=-2.606945e-02-7.719826e-02j   |amp|=8.148121e-02   phase=-1.896467 rad
+|011100>  amp=+3.173109e-02+3.818463e-02j   |amp|=4.964804e-02   phase=+0.877442 rad
+|011101>  amp=+6.390960e-02+7.063621e-02j   |amp|=9.525708e-02   phase=+0.835352 rad
+|011110>  amp=+1.127865e-01+2.296445e-02j   |amp|=1.151007e-01   phase=+0.200864 rad
+|011111>  amp=+3.883287e-02+1.464145e-02j   |amp|=4.150137e-02   phase=+0.360556 rad
+|100000>  amp=+1.613642e-01-1.269654e-02j   |amp|=1.618629e-01   phase=-0.078521 rad
+|100001>  amp=+9.983099e-02-7.562746e-02j   |amp|=1.252427e-01   phase=-0.648319 rad
+|100010>  amp=-6.758211e-02-5.535330e-02j   |amp|=8.735748e-02   phase=-2.455342 rad
+|100011>  amp=+1.778729e-01+5.328122e-02j   |amp|=1.856816e-01   phase=+0.291041 rad
+|100100>  amp=+7.805089e-02-7.554398e-02j   |amp|=1.086224e-01   phase=-0.769078 rad
+|100101>  amp=+4.952290e-02-3.627879e-02j   |amp|=6.138948e-02   phase=-0.632250 rad
+|100110>  amp=-6.663344e-02-1.279055e-02j   |amp|=6.784994e-02   phase=-2.951946 rad
+|100111>  amp=+1.056390e-01-4.263234e-02j   |amp|=1.139171e-01   phase=-0.383577 rad
+|101000>  amp=+1.124098e-01+6.076416e-02j   |amp|=1.277821e-01   phase=+0.495566 rad
+|101001>  amp=+1.482906e-01+7.811225e-02j   |amp|=1.676056e-01   phase=+0.484819 rad
+|101010>  amp=+5.319903e-02+6.590313e-02j   |amp|=8.469569e-02   phase=+0.891662 rad
+|101011>  amp=-1.469795e-02+5.896645e-02j   |amp|=6.077065e-02   phase=+1.815078 rad
+|101100>  amp=+6.197550e-02-2.829382e-03j   |amp|=6.204006e-02   phase=-0.045622 rad
+|101101>  amp=+2.908489e-03-2.113590e-02j   |amp|=2.133508e-02   phase=-1.434046 rad
+|101110>  amp=+2.305352e-02+5.879265e-02j   |amp|=6.315093e-02   phase=+1.197105 rad
+|101111>  amp=+1.271458e-01-1.115658e-02j   |amp|=1.276344e-01   phase=-0.087522 rad
+|110000>  amp=-5.967018e-02+3.880202e-02j   |amp|=7.117674e-02   phase=+2.565024 rad
+|110001>  amp=-2.408925e-02-3.850226e-04j   |amp|=2.409233e-02   phase=-3.125611 rad
+|110010>  amp=-1.212099e-02-5.910113e-02j   |amp|=6.033127e-02   phase=-1.773080 rad
+|110011>  amp=+1.098779e-01+9.809352e-02j   |amp|=1.472939e-01   phase=+0.728795 rad
+|110100>  amp=-6.437323e-02+2.331367e-02j   |amp|=6.846488e-02   phase=+2.794123 rad
+|110101>  amp=+1.090665e-02-1.123713e-02j   |amp|=1.565976e-02   phase=-0.800321 rad
+|110110>  amp=+5.816282e-02+4.547154e-02j   |amp|=7.382801e-02   phase=+0.663543 rad
+|110111>  amp=-9.108068e-02-5.129139e-02j   |amp|=1.045299e-01   phase=-2.628715 rad
+|111000>  amp=-1.216242e-01+1.045338e-01j   |amp|=1.603738e-01   phase=+2.431620 rad
+|111001>  amp=+7.772556e-02+8.253717e-03j   |amp|=7.816257e-02   phase=+0.105794 rad
+|111010>  amp=+1.344033e-01+5.390495e-03j   |amp|=1.345113e-01   phase=+0.040085 rad
+|111011>  amp=-9.979815e-02-5.215096e-02j   |amp|=1.126028e-01   phase=-2.660057 rad
+|111100>  amp=-5.532430e-03+1.659697e-01j   |amp|=1.660618e-01   phase=+1.604118 rad
+|111101>  amp=-1.803579e-01-1.344716e-03j   |amp|=1.803629e-01   phase=-3.134137 rad
+|111110>  amp=+5.391255e-02+1.111641e-01j   |amp|=1.235476e-01   phase=+1.119235 rad
+|111111>  amp=+3.768243e-02-1.054154e-01j   |amp|=1.119481e-01   phase=-1.227486 rad
+
+=== THETA VECTOR FROM BST (FULL) ===
+[0.685 0.797 0.793 0.827 0.67  0.69  1.038 0.96  0.761 0.588 0.493 0.561 0.588 0.692 0.87  0.929 0.748 0.885 0.742
+ 1.004 1.164 0.856 0.85  0.787 0.816 0.459 1.139 1.13  1.069 0.777 0.597 0.347 0.983 0.781 0.468 0.283 1.028 1.298
+ 1.1   0.43  0.663 1.186 0.902 0.287 0.364 1.09  0.346 0.659 1.131 0.514 1.034 0.919 0.622 0.331 1.111 0.326 1.182
+ 0.225 0.956 0.453 0.697 0.827 0.736]
+
+=== THETA VECTOR GROUPED BY LEVEL ===
+level 0: theta0 = +6.845e-01  (single Ry)
+level 1: thetas[1:2] (len=2) = [0.797 0.793]
+level 2: thetas[3:6] (len=4) = [0.827 0.67  0.69  1.038]
+level 3: thetas[7:14] (len=8) = [0.96  0.761 0.588 0.493 0.561 0.588 0.692 0.87 ]
+level 4: thetas[15:30] (len=16) = [0.929 0.748 0.885 0.742 1.004 1.164 0.856 0.85  0.787 0.816 0.459 1.139 1.13  1.069 0.777 0.597]
+level 5: thetas[31:62] (len=32) = [0.347 0.983 0.781 0.468 0.283 1.028 1.298 1.1   0.43  0.663 1.186 0.902 0.287 0.364 1.09  0.346 0.659 1.131 0.514
+ 1.034 0.919 0.622 0.331 1.111 0.326 1.182 0.225 0.956 0.453 0.697 0.827 0.736]
+
+=== CLASSICAL PRECOMPUTATION: UCG (UCRy) levels for moduli ===
+
+--- Level l=1  [UCG (UCRy) on 2 qubits] ---
+b (len=4): [-0.797  0.797 -0.793  0.793]
+
+--- Level l=2  [UCG (UCRy) on 3 qubits] ---
+b (len=8): [-0.827  0.827 -0.67   0.67  -0.69   0.69  -1.038  1.038]
+
+--- Level l=3  [UCG (UCRy) on 4 qubits] ---
+b (len=16): [-0.96   0.96  -0.761  0.761 -0.588  0.588 -0.493  0.493 -0.561  0.561 -0.588  0.588 -0.692  0.692 -0.87   0.87 ]
+
+--- Level l=4  [UCG (UCRy) on 5 qubits] ---
+b (len=32): [-0.929  0.929 -0.748  0.748 -0.885  0.885 -0.742  0.742 -1.004  1.004 -1.164  1.164 -0.856  0.856 -0.85   0.85  -0.787
+  0.787 -0.816  0.816 -0.459  0.459 -1.139  1.139 -1.13   1.13  -1.069  1.069 -0.777  0.777 -0.597  0.597]
+
+--- Level l=5  [UCG (UCRy) on 6 qubits] ---
+b (len=64): [-0.347  0.347 -0.983  0.983 -0.781  0.781 -0.468  0.468 -0.283  0.283 -1.028  1.028 -1.298  1.298 -1.1    1.1   -0.43
+  0.43  -0.663  0.663 -1.186  1.186 -0.902  0.902 -0.287  0.287 -0.364  0.364 -1.09   1.09  -0.346  0.346 -0.659  0.659
+ -1.131  1.131 -0.514  0.514 -1.034  1.034 -0.919  0.919 -0.622  0.622 -0.331  0.331 -1.111  1.111 -0.326  0.326 -1.182
+  1.182 -0.225  0.225 -0.956  0.956 -0.453  0.453 -0.697  0.697 -0.827  0.827 -0.736  0.736]
+Level 1: Device Dimension=2, Data Length=4
+
+============================== Level l=2 [UCG on 2 qubits] ==============================
+Size b: 4 -> Matrix (4, 4)
+Determinant: 1.00000+0.00000j
+Matrix:
+[[0.699-0.715j 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.699+0.715j 0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.702-0.712j 0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.702+0.712j]]
+-> Calculated y_ideal for level 1. Processed samples: 1000
+
+============================== ALGEBRAIC VERIFICATION ==============================
+Level 2 ok=True stats={'max_abs': np.float64(1.140991258506974e-16), 'max_fro': np.float64(1.6341397504408086e-16)}
+Level 2: Device Dimension=3, Data Length=8
+
+============================== Level l=3 [UCG on 3 qubits] ==============================
+Size b: 8 -> Matrix (8, 8)
+Determinant: 1.00000+0.00000j
+Matrix:
+[[0.677-0.736j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.677+0.736j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.784-0.621j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.784+0.621j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.771-0.637j 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.771+0.637j 0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.508-0.861j 0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.508+0.861j]]
+-> Calculated y_ideal for level 2. Processed samples: 1000
+
+============================== ALGEBRAIC VERIFICATION ==============================
+Level 3 ok=True stats={'max_abs': np.float64(1.1309005395313207e-16), 'max_fro': np.float64(1.2788714708132888e-16)}
+Level 3: Device Dimension=4, Data Length=16
+
+============================== Level l=4 [UCG on 4 qubits] ==============================
+Size b: 16 -> Matrix (16, 16)
+Determinant: 1.00000+0.00000j
+Matrix:
+[[0.573-0.819j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.573+0.819j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.724-0.69j  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.724+0.69j  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.832-0.555j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.832+0.555j 0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.881-0.473j 0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.881+0.473j 0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.847-0.532j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.847+0.532j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.832-0.555j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.832+0.555j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.77 -0.638j 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.77 +0.638j 0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.645-0.764j 0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j
+  0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.645+0.764j]]
+-> Calculated y_ideal for level 3. Processed samples: 1000
+
+============================== ALGEBRAIC VERIFICATION ==============================
+Level 4 ok=True stats={'max_abs': np.float64(5.67891778053185e-17), 'max_fro': np.float64(1.0244177226504369e-16)}
+Level 4: Device Dimension=5, Data Length=32
+
+============================== Level l=5 [UCG on 5 qubits] ==============================
+Size b: 32 -> Matrix (32, 32)
+Determinant: 1.00000+0.00000j
+Matrix:
+[[0.599-0.801j 0.   +0.j    0.   +0.j    ... 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.599+0.801j 0.   +0.j    ... 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.733-0.68j  ... 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ ...
+ [0.   +0.j    0.   +0.j    0.   +0.j    ... 0.713+0.701j 0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    ... 0.   +0.j    0.827-0.562j 0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    ... 0.   +0.j    0.   +0.j    0.827+0.562j]]
+-> Calculated y_ideal for level 4. Processed samples: 1000
+
+============================== ALGEBRAIC VERIFICATION ==============================
+Level 5 ok=True stats={'max_abs': np.float64(2.8609792490763984e-17), 'max_fro': np.float64(8.748649298567269e-17)}
+Level 5: Device Dimension=6, Data Length=64
+
+============================== Level l=6 [UCG on 6 qubits] ==============================
+Size b: 64 -> Matrix (64, 64)
+Determinant: 1.00000-0.00000j
+Matrix:
+[[0.94 -0.34j  0.   +0.j    0.   +0.j    ... 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.94 +0.34j  0.   +0.j    ... 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.554-0.832j ... 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ ...
+ [0.   +0.j    0.   +0.j    0.   +0.j    ... 0.677+0.736j 0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    ... 0.   +0.j    0.741-0.671j 0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    ... 0.   +0.j    0.   +0.j    0.741+0.671j]]
+-> Calculated y_ideal for level 5. Processed samples: 1000
+
+============================== ALGEBRAIC VERIFICATION ==============================
+Level 6 ok=True stats={'max_abs': np.float64(2.860795933793398e-17), 'max_fro': np.float64(7.92137796255575e-17)}
+
+Target levels generation completed.
+MODULO TRAINING LEVEL:  2
+EPOCH: 0 | cost: 2.51465620e-01
+EPOCH: 1 | cost: 1.72924423e-01
+EPOCH: 2 | cost: 1.12761736e-01
+EPOCH: 3 | cost: 7.12907514e-02
+EPOCH: 4 | cost: 4.33409129e-02
+EPOCH: 5 | cost: 2.46530157e-02
+EPOCH: 6 | cost: 1.28647661e-02
+EPOCH: 7 | cost: 6.06661406e-03
+EPOCH: 8 | cost: 2.54008525e-03
+EPOCH: 9 | cost: 9.20685319e-04
+EPOCH: 10 | cost: 2.78812044e-04
+EPOCH: 11 | cost: 6.67488106e-05
+EPOCH: 12 | cost: 1.13830878e-05
+EPOCH: 13 | cost: 1.05844836e-06
+EPOCH: 14 | cost: 1.20534369e-09
+EPOCH: 15 | cost: -9.05673277e-10
+EPOCH: 16 | cost: -9.21396391e-09
+EPOCH: 17 | cost: -1.89021663e-08
+EPOCH: 18 | cost: -2.07785251e-08
+EPOCH: 19 | cost: -2.08528715e-08
+EPOCH: 20 | cost: -2.12811193e-08
+EPOCH: 21 | cost: -2.08410914e-08
+EPOCH: 22 | cost: -2.11331398e-08
+EPOCH: 23 | cost: -2.01835269e-08
+EPOCH: 24 | cost: -2.06042018e-08
+EPOCH: 25 | cost: -2.06858890e-08
+EPOCH: 26 | cost: -2.07420111e-08
+EPOCH: 27 | cost: -2.01356460e-08
+EPOCH: 28 | cost: -2.08964285e-08
+EPOCH: 29 | cost: -2.06088912e-08
+EPOCH: 30 | cost: -2.08581705e-08
+EPOCH: 31 | cost: -2.10956599e-08
+EPOCH: 32 | cost: -2.09243998e-08
+EPOCH: 33 | cost: -2.02801857e-08
+EPOCH: 34 | cost: -2.04112908e-08
+EPOCH: 35 | cost: -2.03171684e-08
+EPOCH: 36 | cost: -2.10068363e-08
+EPOCH: 37 | cost: -2.08415808e-08
+EPOCH: 38 | cost: -2.06815628e-08
+EPOCH: 39 | cost: -2.02166082e-08
+EPOCH: 40 | cost: -2.09983343e-08
+EPOCH: 41 | cost: -2.06286493e-08
+EPOCH: 42 | cost: -2.07766554e-08
+EPOCH: 43 | cost: -2.03763534e-08
+EPOCH: 44 | cost: -2.10097016e-08
+EPOCH: 45 | cost: -2.08409729e-08
+EPOCH: 46 | cost: -2.08841829e-08
+EPOCH: 47 | cost: -2.04364799e-08
+EPOCH: 48 | cost: -2.05481670e-08
+EPOCH: 49 | cost: -2.03956992e-08
+Training completato. Generazione matrice e salvataggio file...
+>>> Errore UCG Livello 2 (1 - Gate Fidelity): 0.0000000000000000e+00 <<<
+MODULO TRAINING LEVEL:  3
+EPOCH: 0 | cost: 6.41698466e-01
+EPOCH: 1 | cost: 5.08848769e-01
+EPOCH: 2 | cost: 3.77832022e-01
+EPOCH: 3 | cost: 2.61157443e-01
+EPOCH: 4 | cost: 1.62841423e-01
+EPOCH: 5 | cost: 9.02984521e-02
+EPOCH: 6 | cost: 4.48223821e-02
+EPOCH: 7 | cost: 2.01795305e-02
+EPOCH: 8 | cost: 8.30843469e-03
+EPOCH: 9 | cost: 3.08836529e-03
+EPOCH: 10 | cost: 1.00453348e-03
+EPOCH: 11 | cost: 2.72762001e-04
+EPOCH: 12 | cost: 5.72387578e-05
+EPOCH: 13 | cost: 7.91371815e-06
+EPOCH: 14 | cost: 4.25878452e-07
+EPOCH: 15 | cost: -2.22224872e-08
+EPOCH: 16 | cost: -5.82584418e-09
+EPOCH: 17 | cost: -3.02814470e-08
+EPOCH: 18 | cost: -3.97183288e-08
+EPOCH: 19 | cost: -4.07125149e-08
+EPOCH: 20 | cost: -4.04831419e-08
+EPOCH: 21 | cost: -4.13069212e-08
+EPOCH: 22 | cost: -4.08278535e-08
+EPOCH: 23 | cost: -4.07302349e-08
+EPOCH: 24 | cost: -4.06848450e-08
+EPOCH: 25 | cost: -4.05815662e-08
+EPOCH: 26 | cost: -4.08848601e-08
+EPOCH: 27 | cost: -4.00403927e-08
+EPOCH: 28 | cost: -4.11398945e-08
+EPOCH: 29 | cost: -4.03409314e-08
+EPOCH: 30 | cost: -4.03875571e-08
+EPOCH: 31 | cost: -4.04590063e-08
+EPOCH: 32 | cost: -4.08683798e-08
+EPOCH: 33 | cost: -4.03716079e-08
+EPOCH: 34 | cost: -4.06086684e-08
+EPOCH: 35 | cost: -4.11042138e-08
+EPOCH: 36 | cost: -4.05594650e-08
+EPOCH: 37 | cost: -4.10116224e-08
+EPOCH: 38 | cost: -4.11851538e-08
+EPOCH: 39 | cost: -4.03035006e-08
+EPOCH: 40 | cost: -4.12055407e-08
+EPOCH: 41 | cost: -4.08764724e-08
+EPOCH: 42 | cost: -4.04972708e-08
+EPOCH: 43 | cost: -4.06970738e-08
+EPOCH: 44 | cost: -4.08328545e-08
+EPOCH: 45 | cost: -4.04858928e-08
+EPOCH: 46 | cost: -4.06148965e-08
+EPOCH: 47 | cost: -4.05951706e-08
+EPOCH: 48 | cost: -4.02006346e-08
+EPOCH: 49 | cost: -4.02490532e-08
+Training completato. Generazione matrice e salvataggio file...
+>>> Errore UCG Livello 3 (1 - Gate Fidelity): 0.0000000000000000e+00 <<<
+MODULO TRAINING LEVEL:  4
+EPOCH: 0 | cost: 9.26462816e-01
+EPOCH: 1 | cost: 8.57814432e-01
+EPOCH: 2 | cost: 7.50116896e-01
+EPOCH: 3 | cost: 6.18361558e-01
+EPOCH: 4 | cost: 4.85593513e-01
+EPOCH: 5 | cost: 3.50682529e-01
+EPOCH: 6 | cost: 2.10747165e-01
+EPOCH: 7 | cost: 1.03489533e-01
+EPOCH: 8 | cost: 4.61821079e-02
+EPOCH: 9 | cost: 1.87652097e-02
+EPOCH: 10 | cost: 6.91178016e-03
+EPOCH: 11 | cost: 2.27538097e-03
+EPOCH: 12 | cost: 6.41295279e-04
+EPOCH: 13 | cost: 1.41821920e-04
+EPOCH: 14 | cost: 2.13618651e-05
+EPOCH: 15 | cost: 1.50125635e-06
+EPOCH: 16 | cost: -4.00135080e-08
+EPOCH: 17 | cost: -1.21857106e-08
+EPOCH: 18 | cost: -5.02053921e-08
+EPOCH: 19 | cost: -7.34019016e-08
+EPOCH: 20 | cost: -7.67169457e-08
+EPOCH: 21 | cost: -7.64249666e-08
+EPOCH: 22 | cost: -7.61509446e-08
+EPOCH: 23 | cost: -7.66203880e-08
+EPOCH: 24 | cost: -7.61670498e-08
+EPOCH: 25 | cost: -7.64919385e-08
+EPOCH: 26 | cost: -7.61488292e-08
+EPOCH: 27 | cost: -7.62295349e-08
+EPOCH: 28 | cost: -7.63958521e-08
+EPOCH: 29 | cost: -7.65113437e-08
+EPOCH: 30 | cost: -7.63031743e-08
+EPOCH: 31 | cost: -7.64496044e-08
+EPOCH: 32 | cost: -7.62126057e-08
+EPOCH: 33 | cost: -7.64611918e-08
+EPOCH: 34 | cost: -7.61226310e-08
+EPOCH: 35 | cost: -7.62116941e-08
+EPOCH: 36 | cost: -7.57353226e-08
+EPOCH: 37 | cost: -7.60935701e-08
+EPOCH: 38 | cost: -7.63418325e-08
+EPOCH: 39 | cost: -7.58514255e-08
+EPOCH: 40 | cost: -7.66927575e-08
+EPOCH: 41 | cost: -7.60457202e-08
+EPOCH: 42 | cost: -7.66845330e-08
+EPOCH: 43 | cost: -7.61983739e-08
+EPOCH: 44 | cost: -7.61427095e-08
+EPOCH: 45 | cost: -7.61496208e-08
+EPOCH: 46 | cost: -7.63800934e-08
+EPOCH: 47 | cost: -7.58391311e-08
+EPOCH: 48 | cost: -7.66296945e-08
+EPOCH: 49 | cost: -7.62851280e-08
+Training completato. Generazione matrice e salvataggio file...
+>>> Errore UCG Livello 4 (1 - Gate Fidelity): -4.4408920985006262e-16 <<<
+MODULO TRAINING LEVEL:  5
+EPOCH: 0 | cost: 8.98829561e-01
+EPOCH: 1 | cost: 7.12808531e-01
+EPOCH: 2 | cost: 4.89550507e-01
+EPOCH: 3 | cost: 2.71327439e-01
+EPOCH: 4 | cost: 1.09354506e-01
+EPOCH: 5 | cost: 3.75574613e-02
+EPOCH: 6 | cost: 9.79644891e-03
+EPOCH: 7 | cost: 2.06702859e-03
+EPOCH: 8 | cost: 3.50550353e-04
+EPOCH: 9 | cost: 4.14655341e-05
+EPOCH: 10 | cost: 2.64902440e-06
+EPOCH: 11 | cost: 1.05406007e-06
+EPOCH: 12 | cost: 3.44735374e-07
+EPOCH: 13 | cost: -1.09791313e-07
+EPOCH: 14 | cost: -1.48111644e-07
+EPOCH: 15 | cost: -1.50109860e-07
+EPOCH: 16 | cost: -1.53092264e-07
+EPOCH: 17 | cost: -1.52767273e-07
+EPOCH: 18 | cost: -1.52971075e-07
+EPOCH: 19 | cost: -1.53271141e-07
+EPOCH: 20 | cost: -1.52972406e-07
+EPOCH: 21 | cost: -1.52970257e-07
+EPOCH: 22 | cost: -1.53110529e-07
+EPOCH: 23 | cost: -1.53191682e-07
+EPOCH: 24 | cost: -1.53088465e-07
+EPOCH: 25 | cost: -1.53083627e-07
+EPOCH: 26 | cost: -1.52828063e-07
+EPOCH: 27 | cost: -1.52600604e-07
+EPOCH: 28 | cost: -1.52762577e-07
+EPOCH: 29 | cost: -1.53202456e-07
+EPOCH: 30 | cost: -1.52648563e-07
+EPOCH: 31 | cost: -1.52771786e-07
+EPOCH: 32 | cost: -1.52569327e-07
+EPOCH: 33 | cost: -1.52881871e-07
+EPOCH: 34 | cost: -1.52728831e-07
+EPOCH: 35 | cost: -1.52671539e-07
+EPOCH: 36 | cost: -1.52473432e-07
+EPOCH: 37 | cost: -1.52940112e-07
+EPOCH: 38 | cost: -1.52893944e-07
+EPOCH: 39 | cost: -1.52611434e-07
+EPOCH: 40 | cost: -1.53182151e-07
+EPOCH: 41 | cost: -1.53062629e-07
+EPOCH: 42 | cost: -1.52825323e-07
+EPOCH: 43 | cost: -1.52868937e-07
+EPOCH: 44 | cost: -1.52835884e-07
+EPOCH: 45 | cost: -1.52121350e-07
+EPOCH: 46 | cost: -1.51736123e-07
+EPOCH: 47 | cost: -1.52557917e-07
+EPOCH: 48 | cost: -1.51955370e-07
+EPOCH: 49 | cost: -1.52270841e-07
+Training completato. Generazione matrice e salvataggio file...
+>>> Errore UCG Livello 5 (1 - Gate Fidelity): 2.2204460492503131e-16 <<<
+MODULO TRAINING LEVEL:  6
+EPOCH: 0 | cost: 9.04112128e-01
+EPOCH: 1 | cost: 6.74668668e-01
+EPOCH: 2 | cost: 3.95765403e-01
+EPOCH: 3 | cost: 1.73214787e-01
+EPOCH: 4 | cost: 4.84526969e-02
+EPOCH: 5 | cost: 6.26068151e-03
+EPOCH: 6 | cost: 1.27092663e-03
+EPOCH: 7 | cost: 2.08181866e-04
+EPOCH: 8 | cost: 5.84300333e-05
+EPOCH: 9 | cost: 8.41828688e-06
+EPOCH: 10 | cost: 1.41309649e-06
+EPOCH: 11 | cost: -1.13802945e-07
+EPOCH: 12 | cost: -4.42351183e-07
+EPOCH: 13 | cost: -4.95786295e-07
+EPOCH: 14 | cost: -5.08111538e-07
+EPOCH: 15 | cost: -5.09914402e-07
+EPOCH: 16 | cost: -5.10959552e-07
+EPOCH: 17 | cost: -5.11728066e-07
+EPOCH: 18 | cost: -5.10455926e-07
+EPOCH: 19 | cost: -5.11576779e-07
+EPOCH: 20 | cost: -5.10189546e-07
+EPOCH: 21 | cost: -5.11212588e-07
+EPOCH: 22 | cost: -5.10810582e-07
+EPOCH: 23 | cost: -5.10163479e-07
+EPOCH: 24 | cost: -5.10621052e-07
+EPOCH: 25 | cost: -5.10035660e-07
+EPOCH: 26 | cost: -5.11637269e-07
+EPOCH: 27 | cost: -5.09745651e-07
+EPOCH: 28 | cost: -5.10845254e-07
+EPOCH: 29 | cost: -5.10871372e-07
+EPOCH: 30 | cost: -5.10510925e-07
+EPOCH: 31 | cost: -5.10840575e-07
+EPOCH: 32 | cost: -5.09808532e-07
+EPOCH: 33 | cost: -5.11222701e-07
+EPOCH: 34 | cost: -5.09663199e-07
+EPOCH: 35 | cost: -5.09895437e-07
+EPOCH: 36 | cost: -5.11244392e-07
+EPOCH: 37 | cost: -5.11169541e-07
+EPOCH: 38 | cost: -5.10769404e-07
+EPOCH: 39 | cost: -5.11364469e-07
+
+*** [Livello 6] Fine Gradient: Switch a GradientDescent e Full Batch ***
+
+EPOCH: 40 | cost: -5.10843537e-07
+EPOCH: 41 | cost: -5.10843537e-07
+EPOCH: 42 | cost: -5.10843537e-07
+EPOCH: 43 | cost: -5.10843537e-07
+EPOCH: 44 | cost: -5.10843537e-07
+EPOCH: 45 | cost: -5.10843537e-07
+EPOCH: 46 | cost: -5.10843537e-07
+EPOCH: 47 | cost: -5.10843537e-07
+EPOCH: 48 | cost: -5.10843537e-07
+EPOCH: 49 | cost: -5.10843537e-07
+Training completato. Generazione matrice e salvataggio file...
+>>> Errore UCG Livello 6 (1 - Gate Fidelity): 2.2204460492503131e-16 <<<
+
+============================== PHASE TRAINING ==============================
+Livello N=6 [Z-factor su 6 qubits]
+Circular mean phase g0: -9.376755324e-02
+Mean on b0, named mu: -0.16219624166971885
+Total global phase (g0+mu) removed: -0.25596379491249754
+[explicit alpha] equivalent up to global phase? True
+
+Global-phase-invariant score = 1.0
+Estimated alpha = -0.25596379491249754
+Determinant SU_phase_target: 1.00000-0.00000j
+Evolving X_train to generate y_ideal_phase...
+Starting QNN training for the phase components...
+EPOCH: 0 | cost: 9.21416185e-01
+EPOCH: 1 | cost: 7.12988989e-01
+EPOCH: 2 | cost: 4.17833506e-01
+EPOCH: 3 | cost: 1.80798641e-01
+EPOCH: 4 | cost: 4.66443444e-02
+EPOCH: 5 | cost: 1.06913897e-02
+EPOCH: 6 | cost: 1.61890664e-03
+EPOCH: 7 | cost: 1.88347920e-04
+EPOCH: 8 | cost: 3.85310646e-05
+EPOCH: 9 | cost: 1.33716751e-05
+EPOCH: 10 | cost: 1.28510925e-06
+EPOCH: 11 | cost: -2.36646970e-07
+EPOCH: 12 | cost: -4.17706262e-07
+EPOCH: 13 | cost: -4.97511491e-07
+EPOCH: 14 | cost: -5.08561131e-07
+EPOCH: 15 | cost: -5.10375295e-07
+EPOCH: 16 | cost: -5.11247800e-07
+EPOCH: 17 | cost: -5.10230951e-07
+EPOCH: 18 | cost: -5.10201662e-07
+EPOCH: 19 | cost: -5.10869141e-07
+EPOCH: 20 | cost: -5.11530131e-07
+EPOCH: 21 | cost: -5.10996901e-07
+EPOCH: 22 | cost: -5.12562619e-07
+EPOCH: 23 | cost: -5.10265363e-07
+EPOCH: 24 | cost: -5.10946851e-07
+EPOCH: 25 | cost: -5.10961216e-07
+EPOCH: 26 | cost: -5.11514753e-07
+EPOCH: 27 | cost: -5.10693523e-07
+EPOCH: 28 | cost: -5.11148957e-07
+EPOCH: 29 | cost: -5.11065624e-07
+EPOCH: 30 | cost: -5.10749998e-07
+EPOCH: 31 | cost: -5.10725365e-07
+EPOCH: 32 | cost: -5.10305848e-07
+EPOCH: 33 | cost: -5.10764602e-07
+EPOCH: 34 | cost: -5.11200730e-07
+EPOCH: 35 | cost: -5.11781094e-07
+EPOCH: 36 | cost: -5.11302866e-07
+EPOCH: 37 | cost: -5.10945133e-07
+EPOCH: 38 | cost: -5.11381814e-07
+EPOCH: 39 | cost: -5.10207239e-07
+
+*** [Livello 6] Fine Gradient: Switch a GradientDescent e Full Batch ***
+
+EPOCH: 40 | cost: -5.11242539e-07
+EPOCH: 41 | cost: -5.10642423e-07
+EPOCH: 42 | cost: -5.10230688e-07
+EPOCH: 43 | cost: -5.10291006e-07
+EPOCH: 44 | cost: -5.10583194e-07
+EPOCH: 45 | cost: -5.10473146e-07
+EPOCH: 46 | cost: -5.10327916e-07
+EPOCH: 47 | cost: -5.11014549e-07
+EPOCH: 48 | cost: -5.10464174e-07
+EPOCH: 49 | cost: -5.10901438e-07
+Training completato. Generazione matrice e salvataggio file...
+>>> Errore UCG FASE (1 - Gate Fidelity): 0.0000000000000000e+00 <<<
+Global phase (-0.25596 rad) restored in U_approx_phase.
+
+============================== FINAL EVALUATION METRICS ==============================
+1 - fidelity_moduli (amplitude-only error): 0.0000000000000000e+00
+1 - total fidelity (complex state error): 2.2204460492503131e-15
+Phase-aligned L2 error = 8.808e-14
+Phase-aligned Linf error = 3.580e-14
+TVD(probs) = 2.431e-14
+Weighted phase RMS = 8.042e-14
+
+============================== DENSITY MATRIX VERIFICATION ==============================
+Trace Rho: (1.0000000000000002-3.097953953075239e-19j)
+Trace Sigma: (0.9999999999999977-2.08251742189357e-18j)
+ρ == ρ^2: True
+σ == σ^2: True
+
+============================== TRACE DISTANCE ==============================
+Trace Distance Error (Our): 1.76606586e-13
+Trace Distance Error (PennyLane): 8.83000129e-14
+
+================================================================================
+EQSP-SRBB circuit (MODULUS + PHASE)
+================================================================================
+Elapsed: 2h 52m 43s

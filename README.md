@@ -8,5 +8,8 @@ This repository documents the transition to the *exact* version of **QSP-SRBB**,
 ## Requirements
 The project has been implemented using *Python* 3.10 and *PennyLane* 0.40. The implementation also makes use of the *numpy* and *matplotlib* modules.
 
+## Variational QSP-SRBB on HPC
+The folder `qsp-srbb-hpc/` is a self-contained package for the variational **QSP-SRBB**: the sequential level-by-level training, optimization strategies for the training of each level (cosine annealing, learning-rate reduction on plateau, switch to gradient descent, curriculum, restart), the distributed MPI training of the levels, and the combination of distributed training and strategies. It includes the SLURM scripts to rerun every configuration and the results of the published experiments; see `qsp-srbb-hpc/README.md`.
+
 ## License
 This project is licensed under the MIT License – see the LICENSE file for details.

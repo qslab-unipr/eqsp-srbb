@@ -1,0 +1,290 @@
+Running configs/state_config.py, repetition 2
+Start: 2026-05-14 10:27:59
+Namespace(run_name='run_esperimento_3', epochs=50, batch_size=64, lr=0.01, opt='Adam', loss='fidelity', num_samples=1000, test_size=500, num_layer=1, only_test=False, device='sim', n_qubits=3, path='/hpc/home/<user>/resultsNew/', state_config='configs/state_config.py', rep_index=2, state=False, initial_state='zero')
+Device:  <default.qubit device (wires=3) at 0x7f560e0fa1a0>
+
+=== TARGET STATE COMPONENTS ===
+|000>  amp=+2.087587e-01+0.000000e+00j   |amp|=2.087587e-01   phase=+0.000000 rad
+|001>  amp=+1.780353e-01+0.000000e+00j   |amp|=1.780353e-01   phase=+0.000000 rad
+|010>  amp=+4.471271e-01+0.000000e+00j   |amp|=4.471271e-01   phase=+0.000000 rad
+|011>  amp=+1.691247e-01+0.000000e+00j   |amp|=1.691247e-01   phase=+0.000000 rad
+|100>  amp=+7.780655e-01+0.000000e+00j   |amp|=7.780655e-01   phase=+0.000000 rad
+|101>  amp=+1.445482e-01+0.000000e+00j   |amp|=1.445482e-01   phase=+0.000000 rad
+|110>  amp=+6.132024e-02+0.000000e+00j   |amp|=6.132024e-02   phase=+0.000000 rad
+|111>  amp=+2.572104e-01+0.000000e+00j   |amp|=2.572104e-01   phase=+0.000000 rad
+
+=== THETA VECTOR FROM BST (FULL) ===
+[0.987 1.05  0.322 0.706 0.362 0.184 1.337]
+
+=== THETA VECTOR GROUPED BY LEVEL ===
+level 0: theta0 = +9.870e-01  (single Ry)
+level 1: thetas[1:2] (len=2) = [1.05  0.322]
+level 2: thetas[3:6] (len=4) = [0.706 0.362 0.184 1.337]
+
+=== CLASSICAL PRECOMPUTATION: UCG (UCRy) levels for moduli ===
+
+--- Level l=1  [UCG (UCRy) on 2 qubits] ---
+b (len=4): [-1.05   1.05  -0.322  0.322]
+
+--- Level l=2  [UCG (UCRy) on 3 qubits] ---
+b (len=8): [-0.706  0.706 -0.362  0.362 -0.184  0.184 -1.337  1.337]
+
+=== CLASSICAL PRECOMPUTATION: max level for phases ===
+
+Circular mean phase g0: +0.000000000e+00
+Mean on b0, named mu: 0.0
+Total global phase (g0+mu) removed: 0.0
+[explicit alpha] equivalent up to global phase? True
+
+Global-phase-invariant score = 1.0
+Estimated alpha = -0.0
+Livello 1: Dimensione Device=2, Lunghezza Dato=4
+
+============================== LIVELLO l=2 [UCG su 2 qubits] ==============================
+Dimensione b: 4 -> Matrice (4, 4)
+Determinante: 1.00000+0.00000j
+Matrice:
+[[0.498-0.867j 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.498+0.867j 0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.948-0.317j 0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.948+0.317j]]
+-> Calcolato y_ideal per livello 1. Samples processati: 1000
+
+============================== VERIFICA ALGEBRICA ==============================
+Livello 2 ok=True stats={'max_abs': np.float64(1.137144917627308e-16), 'max_fro': np.float64(1.5152652649373034e-16)}
+Livello 2: Dimensione Device=3, Lunghezza Dato=8
+
+============================== LIVELLO l=3 [UCG su 3 qubits] ==============================
+Dimensione b: 8 -> Matrice (8, 8)
+Determinante: 1.00000+0.00000j
+Matrice:
+[[0.761-0.649j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.761+0.649j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.935-0.354j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.935+0.354j 0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.983-0.183j 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.983+0.183j 0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.232-0.973j 0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.   +0.j    0.232+0.973j]]
+-> Calcolato y_ideal per livello 2. Samples processati: 1000
+
+============================== VERIFICA ALGEBRICA ==============================
+Livello 3 ok=True stats={'max_abs': np.float64(1.1281827326264666e-16), 'max_fro': np.float64(1.3027255324487587e-16)}
+
+Generazione livelli completata.
+MODULO TRAINING LEVEL:  2
+EPOCH:  0
+iteration:  0  cost:  0.14828069448520367
+EPOCH:  1
+iteration:  1  cost:  0.0880610458076813
+EPOCH:  2
+iteration:  2  cost:  0.047548008605859116
+EPOCH:  3
+iteration:  3  cost:  0.02295754142076143
+EPOCH:  4
+iteration:  4  cost:  0.00978772610081954
+EPOCH:  5
+iteration:  5  cost:  0.0036912789724127286
+EPOCH:  6
+iteration:  6  cost:  0.001173370881828853
+EPOCH:  7
+iteration:  7  cost:  0.0002836717636280128
+EPOCH:  8
+iteration:  8  cost:  4.4395477668487945e-05
+EPOCH:  9
+iteration:  9  cost:  3.0927245027151383e-06
+EPOCH:  10
+iteration:  10  cost:  -2.8836136645171708e-09
+EPOCH:  11
+iteration:  11  cost:  1.2960737184597447e-07
+EPOCH:  12
+iteration:  12  cost:  3.8267189236829147e-08
+EPOCH:  13
+iteration:  13  cost:  -1.760350289981005e-08
+EPOCH:  14
+iteration:  14  cost:  -2.2611080174872455e-08
+EPOCH:  15
+iteration:  15  cost:  -2.038225466738375e-08
+EPOCH:  16
+iteration:  16  cost:  -2.1675551897804014e-08
+EPOCH:  17
+iteration:  17  cost:  -2.2938383298365393e-08
+EPOCH:  18
+iteration:  18  cost:  -2.268311593556227e-08
+EPOCH:  19
+iteration:  19  cost:  -2.1766782037913045e-08
+EPOCH:  20
+iteration:  20  cost:  -1.9762307285065005e-08
+EPOCH:  21
+iteration:  21  cost:  -1.9642253784590836e-08
+EPOCH:  22
+iteration:  22  cost:  -2.2330088639277434e-08
+EPOCH:  23
+iteration:  23  cost:  -2.0487962337778497e-08
+EPOCH:  24
+iteration:  24  cost:  -2.131164146823572e-08
+EPOCH:  25
+iteration:  25  cost:  -2.0108470416557722e-08
+EPOCH:  26
+iteration:  26  cost:  -1.9772799941808473e-08
+EPOCH:  27
+iteration:  27  cost:  -1.8750255215138624e-08
+EPOCH:  28
+iteration:  28  cost:  -2.2039931990569528e-08
+EPOCH:  29
+iteration:  29  cost:  -2.2973857638497464e-08
+EPOCH:  30
+iteration:  30  cost:  -2.3135639765081706e-08
+EPOCH:  31
+iteration:  31  cost:  -2.0510620946101453e-08
+EPOCH:  32
+iteration:  32  cost:  -2.3113763791826614e-08
+EPOCH:  33
+iteration:  33  cost:  -2.425991686427764e-08
+EPOCH:  34
+iteration:  34  cost:  -2.275296103193547e-08
+EPOCH:  35
+iteration:  35  cost:  -2.2194357174321056e-08
+EPOCH:  36
+iteration:  36  cost:  -2.237055709009006e-08
+EPOCH:  37
+iteration:  37  cost:  -1.9735181322477757e-08
+EPOCH:  38
+iteration:  38  cost:  -2.1234250391355404e-08
+EPOCH:  39
+iteration:  39  cost:  -2.1839137914758666e-08
+EPOCH:  40
+iteration:  40  cost:  -2.137603062335458e-08
+EPOCH:  41
+iteration:  41  cost:  -2.1556462270755362e-08
+EPOCH:  42
+iteration:  42  cost:  -1.8969725690265448e-08
+EPOCH:  43
+iteration:  43  cost:  -2.0179974857814642e-08
+EPOCH:  44
+iteration:  44  cost:  -2.2638980490263803e-08
+EPOCH:  45
+iteration:  45  cost:  -2.0121019989050026e-08
+EPOCH:  46
+iteration:  46  cost:  -1.95653247214711e-08
+EPOCH:  47
+iteration:  47  cost:  -2.0890513346971673e-08
+EPOCH:  48
+iteration:  48  cost:  -2.053708266225307e-08
+EPOCH:  49
+iteration:  49  cost:  -2.2455609377525222e-08
+Gate Fidelity (Z-factor vs U_ideal): 1.00000000
+MODULO TRAINING LEVEL:  3
+EPOCH:  0
+iteration:  0  cost:  0.5145112903775052
+EPOCH:  1
+iteration:  1  cost:  0.3841761791166087
+EPOCH:  2
+iteration:  2  cost:  0.23604304012339825
+EPOCH:  3
+iteration:  3  cost:  0.1109842312754636
+EPOCH:  4
+iteration:  4  cost:  0.042067096427748085
+EPOCH:  5
+iteration:  5  cost:  0.013510941987926187
+EPOCH:  6
+iteration:  6  cost:  0.003318459181527214
+EPOCH:  7
+iteration:  7  cost:  0.000570972793772892
+EPOCH:  8
+iteration:  8  cost:  4.9836586517665316e-05
+EPOCH:  9
+iteration:  9  cost:  1.3418431294959233e-06
+EPOCH:  10
+iteration:  10  cost:  2.113485988086694e-06
+EPOCH:  11
+iteration:  11  cost:  6.488871645116135e-07
+EPOCH:  12
+iteration:  12  cost:  7.74876975362382e-09
+EPOCH:  13
+iteration:  13  cost:  -3.389329701897203e-08
+EPOCH:  14
+iteration:  14  cost:  -3.6059250962949815e-08
+EPOCH:  15
+iteration:  15  cost:  -3.973665345657906e-08
+EPOCH:  16
+iteration:  16  cost:  -3.9972325105441795e-08
+EPOCH:  17
+iteration:  17  cost:  -4.0503369769240294e-08
+EPOCH:  18
+iteration:  18  cost:  -3.90473760658594e-08
+EPOCH:  19
+iteration:  19  cost:  -4.033142270709611e-08
+EPOCH:  20
+iteration:  20  cost:  -3.8339843677626104e-08
+EPOCH:  21
+iteration:  21  cost:  -3.9463794176963773e-08
+EPOCH:  22
+iteration:  22  cost:  -3.912506770231694e-08
+EPOCH:  23
+iteration:  23  cost:  -4.185408875034824e-08
+EPOCH:  24
+iteration:  24  cost:  -4.181189003360508e-08
+EPOCH:  25
+iteration:  25  cost:  -4.391122608304876e-08
+EPOCH:  26
+iteration:  26  cost:  -4.024353434939343e-08
+EPOCH:  27
+iteration:  27  cost:  -4.147670943366322e-08
+EPOCH:  28
+iteration:  28  cost:  -4.0141407958715905e-08
+EPOCH:  29
+iteration:  29  cost:  -4.065849877332717e-08
+EPOCH:  30
+iteration:  30  cost:  -3.981747921932843e-08
+EPOCH:  31
+iteration:  31  cost:  -4.202106761441726e-08
+EPOCH:  32
+iteration:  32  cost:  -4.1164291741946355e-08
+EPOCH:  33
+iteration:  33  cost:  -4.0234213372070114e-08
+EPOCH:  34
+iteration:  34  cost:  -4.101342039319889e-08
+EPOCH:  35
+iteration:  35  cost:  -3.88258709071998e-08
+EPOCH:  36
+iteration:  36  cost:  -4.05742652143104e-08
+EPOCH:  37
+iteration:  37  cost:  -4.286614700976798e-08
+EPOCH:  38
+iteration:  38  cost:  -3.946749462802046e-08
+EPOCH:  39
+iteration:  39  cost:  -4.093014734918299e-08
+EPOCH:  40
+iteration:  40  cost:  -4.345764786917172e-08
+EPOCH:  41
+iteration:  41  cost:  -3.9773489590722023e-08
+EPOCH:  42
+iteration:  42  cost:  -3.990208443660492e-08
+EPOCH:  43
+iteration:  43  cost:  -4.04789099406333e-08
+EPOCH:  44
+iteration:  44  cost:  -4.022363738198642e-08
+EPOCH:  45
+iteration:  45  cost:  -4.108194365803897e-08
+EPOCH:  46
+iteration:  46  cost:  -4.035721499207057e-08
+EPOCH:  47
+iteration:  47  cost:  -3.978102058876942e-08
+EPOCH:  48
+iteration:  48  cost:  -3.8038613181523574e-08
+EPOCH:  49
+iteration:  49  cost:  -4.150783564638161e-08
+Gate Fidelity (Z-factor vs U_ideal): 1.00000000
+1 - fidelity_moduli): 0.0000000000000002
+
+============================== VERIFICA MATRICI DENSITA' ==============================
+Trace Rho: (0.9999999999999998+0j)
+Trace Sigma: (0.999999999999999+1.737335400164199e-34j)
+ρ == ρ^2: True
+σ == σ^2: True
+
+============================== TRACE DISTANCE ==============================
+Trace Distance Error (Our): 1.07753278e-15
+Trace Distance Error (PennyLane): 5.38766389e-16
+Elapsed: 0h 10m 39s
