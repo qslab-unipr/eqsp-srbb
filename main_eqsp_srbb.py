@@ -30,9 +30,9 @@ def print_state_components(unit_vector: np.ndarray, n: int, *, atol=1e-14):
 
 def format_state_components(psi, label="state", kmax=None, tol=1e-12, sort_by_prob=True):
     """
-    Stampa componenti dello stato:
+    Print the components of the state:
       idx | amp (re,im) | |amp| | phase(rad) | prob
-    - kmax: mostra solo i primi kmax (dopo ordinamento se sort_by_prob=True)
+    - kmax: show only the first kmax (after sorting if sort_by_prob=True)
     """
     psi = np.asarray(psi, dtype=complex)
     probs = np.abs(psi)**2
@@ -70,15 +70,15 @@ def print_theta_grouped(theta_vector: np.ndarray, N: int):
         start += count
 
 def print_M_pretty(M: np.ndarray):
-    # stampa righe come + e -
+    # print the rows as + and -
     for row in M:
         s = "".join("+" if v > 0 else "-" for v in row)
         print(s)
 
 def print_qsp_circuit(qnode, paramsMod, paramsPhase, state=True, initial_state=None, title=None):
     """
-    Visualizza il circuito QSP-SRBB con i parametri correnti.
-    state=True -> ritorna statevector
+    Print the QSP-SRBB circuit with the current parameters.
+    state=True -> returns the statevector
     """
     if title is not None:
         print("\n" + "=" * 80)
@@ -103,7 +103,7 @@ def compare_states_mod_phase(psi_t, psi_o, label="comparison", kmax=16, tol=1e-1
     mag_t, mag_o = np.abs(psi_t), np.abs(psi_o)
     ph_t, ph_o = np.angle(psi_t), np.angle(psi_o)
 
-    # allinea fase globale usando overlap
+    # align the global phase using the overlap
     overlap = np.vdot(psi_t, psi_o)
     g = np.angle(overlap)
     psi_o_aligned = psi_o * np.exp(-1j*g)
@@ -124,10 +124,10 @@ def compare_states_mod_phase(psi_t, psi_o, label="comparison", kmax=16, tol=1e-1
         dph  = wrap_to_pi(ph_oa[i] - ph_t[i])
         print(f"{i:>4} | {mag_t[i]:.6e} {mag_oa[i]:.6e} {dmag:+.2e}  {ph_t[i]:+.6f} {ph_oa[i]:+.6f} {dph:+.3e}  {probs_t[i]:.6e}")
 
-    # metriche rapide sul modulo e sulla fase
+    # quick metrics on modulus and phase
     print("\nQuick checks:")
     print(f"max |Δ|amp|| = {np.max(np.abs(mag_oa - mag_t)):.3e}")
-    # fase ha senso solo dove il modulo è non piccolo
+    # the phase is meaningful only where the modulus is not small
     mask = mag_t > 1e-10
     if np.any(mask):
         dph_all = np.array([wrap_to_pi(x) for x in (ph_oa[mask] - ph_t[mask])])
@@ -361,14 +361,14 @@ print("\n=== QUANTUM STAGE: reordering and mapping parameters + run SRBB-QSP cir
 # MODULO: paramsMod = [gamma0] + concat_{n=2..N}(x_level_n)
 # PHASE: paramsPhase = x_phase (len = 2^N - 1)
 
-# paramsMod contiene i parametri per la preparazione dei moduli:
-#   - gamma0: angolo RY iniziale sul primo qubit
-#   - x_levels: soluzioni dei sistemi lineari per ciascun livello n=2..N di UCG
-# L'ordine è importante ma il riordino fisico è gestito dal circuito SRBB.
+# paramsMod contains the parameters for the preparation of the moduli:
+#   - gamma0: initial RY angle on the first qubit
+#   - x_levels: solutions of the linear systems for each UCG level n=2..N
+# The order matters, but the physical reordering is handled by the SRBB circuit.
 
-# paramsPhase contiene i parametri per la preparazione delle fasi:
-# è il vettore soluzione del sistema lineare per il blocco Z massimo (n=N),
-# con scelta di fase globale media.
+# paramsPhase contains the parameters for the preparation of the phases:
+# it is the solution vector of the linear system for the largest Z-block (n=N),
+# with the mean global phase choice.
 
 gamma0 = float(2*theta_vector[0])
 theta_mod_concat = np.concatenate(x_levels) if x_levels else np.array([], dtype=float)
@@ -379,10 +379,10 @@ print(f"N={N}")
 print(f"paramsMod: len={len(paramsMod)} (gamma0 + sum levels)")
 print(f"paramsPhase: len={len(paramsPhase)} (max Z-block)")
 
-# Esecuzione del circuito EQSP-SRBB:
-# - il primo blocco prepara i moduli (QSP ladder with SRBB insertions)
-# - poi applica il blocco diagonale massimo per le fasi complesse
-# Il risultato è lo stato |psi_out>.
+# Execution of the EQSP-SRBB circuit:
+# - the first block prepares the moduli (QSP ladder with SRBB insertions)
+# - then the largest diagonal block is applied for the complex phases
+# The result is the state |psi_out>.
 
 
 dev = qml.device("default.qubit", wires=N)
@@ -399,12 +399,12 @@ qnode = test_srbb_method_params(dev, N)
 
 psi_out = qnode(paramsMod, paramsPhase, True, initial_state=None, dm=False)
 
-# Fidelity (invariante per fase globale)
+# Fidelity (invariant under global phase)
 # Fidelity: F = |<psi_target | psi_out>|^2
 overlap = np.vdot(unit_vector, psi_out)
 fidelity = float(np.abs(overlap) ** 2)
 
-# Trace distance per stati puri: sqrt(1 - F)
+# Trace distance for pure states: sqrt(1 - F)
 trace_distance = float(np.sqrt(max(0.0, 1.0 - fidelity)))
 
 print("\n=== OUTPUT CHECK ===")
@@ -437,16 +437,16 @@ if fidelity < 1 - 1e-8:
           "  - mapping/order functions in qsp_srbb_circuit.py\n"
           "  - numerical tolerances")
 
-# Stampa dettagliata delle componenti dello stato target/output:
-# - modulo delle ampiezze
-# - fase associata
+# Detailed print of the components of the target/output state:
+# - modulus of the amplitudes
+# - associated phase
 
 #format_state_components(unit_vector, label="TARGET", kmax=16, sort_by_prob=True)
 #format_state_components(psi_out, label="OUTPUT", kmax=16, sort_by_prob=True)
 #compare_states_mod_phase(unit_vector, psi_out, label="TARGET vs OUTPUT", kmax=16)
 
-# Allineamento di fase globale:
-# rimuove una fase globale arbitraria prima di confrontare le componenti.
+# Global phase alignment:
+# removes an arbitrary global phase before comparing the components.
 
 psi_out_al = phase_align(unit_vector, psi_out)
 l2 = np.linalg.norm(unit_vector - psi_out_al)
@@ -454,10 +454,10 @@ linf = np.max(np.abs(unit_vector - psi_out_al))
 print(f"phase-aligned L2 error = {l2:.3e}")
 print(f"phase-aligned Linf error = {linf:.3e}")
 
-# Metriche basate sulle probabilità |psi|^2:
+# Metrics based on the probabilities |psi|^2:
 # - TVD: Total Variation Distance
-# - Hellinger^2: distanza geometrica tra distribuzioni
-# entrambe invarianti per fase.
+# - Hellinger^2: geometric distance between distributions
+# both invariant under phase.
 
 p = np.abs(unit_vector)**2
 q = np.abs(psi_out)**2
@@ -468,9 +468,9 @@ hell2 = 1.0 - np.sum(np.sqrt(p*q))
 hell2 = max(0.0, float(hell2))
 print(f"Hellinger^2(probs) = {hell2:.3e}")
 
-# Errore di fase RMS pesato:
-# confronta le fasi solo dove l'ampiezza target è non trascurabile,
-# pesando per la probabilità.
+# Weighted RMS phase error:
+# compares the phases only where the target amplitude is not negligible,
+# weighted by the probability.
 
 psi_out_al = phase_align(unit_vector, psi_out)
 ph_t = np.angle(unit_vector)

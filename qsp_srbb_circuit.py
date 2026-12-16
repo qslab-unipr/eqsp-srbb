@@ -330,7 +330,7 @@ def zblock_param_order_indices(N: int):
 	G = gray_code_bits(N)
 	odd = [int(bits, 2) for bits in G if bits[-1] == "1"]  # LSB=1
 
-	# regola tua: "parto dalla seconda riga, ciclico"
+	# rule: start from the second row, cyclically
 	if len(odd) > 1:
 		odd = odd[1:] + odd[:1]
 	
@@ -347,16 +347,16 @@ def zblock_param_order_indices(N: int):
 
 def expected_rz_labels_for_zblock(N: int):
     """
-    Lista delle label θ_{m^2-1} nell'ordine con cui dovrebbero essere consumate
-    dal blocco Z_N (quello riordinato da reorder_x_for_zblock).
+    List of the labels θ_{m^2-1} in the order in which they should be consumed
+    by the Z_N block (the one reordered by reorder_x_for_zblock).
     """
     order_i = zblock_param_order_indices(N)  # i in 1..2^N-1
     return [theta_label_from_i(i) for i in order_i]
 
 def reorder_x_for_zblock(x, N: int):
     """
-    x: array len = 2^N - 1, in ordine crescente per indice i=1..2^N-1
-    return: array stesso len, ma nell'ordine in cui ZETA_factor/ZETA_factor2qubits lo consumano
+    x: array of length 2^N - 1, in increasing order of index i=1..2^N-1
+    return: array of the same length, in the order in which ZETA_factor/ZETA_factor2qubits consume it
     """
     order_i = zblock_param_order_indices(N)
     return [x[i-1] for i in order_i]
@@ -364,9 +364,9 @@ def reorder_x_for_zblock(x, N: int):
 
 def print_su_approx_circuit(params, x_max, simpli_Gray_collection, state, n_qubit, dev_name="default.qubit"):
     """
-    Debug utility: stampa il circuito finale costruito da SU_approx_circuit.
-	state=True per phase -> params=x_phase
-	state=False per modulo -> params=paramsMod
+    Debug utility: print the final circuit built by SU_approx_circuit.
+	state=True for phase -> params=x_phase
+	state=False for modulo -> params=paramsMod
     """
     dev = qml.device(dev_name, wires=n_qubit)
 
@@ -379,14 +379,14 @@ def print_su_approx_circuit(params, x_max, simpli_Gray_collection, state, n_qubi
     print(drawer())
 
 def theta_label_from_i(i: int) -> int:
-    # θ_{m^2-1}, con m=i+1
+    # θ_{m^2-1}, with m=i+1
     m = i + 1
     return m*m - 1
 
 def make_x_label_params(N: int) -> np.ndarray:
     """
-    Ritorna x_label (len=2^N-1) IN ORDINE NATURALE (i crescente),
-    ma tale che, quando applichi RZ(2*x_label), sul disegno compare la label intera.
+    Return x_label (len=2^N-1) IN NATURAL ORDER (increasing i),
+    such that, when RZ(2*x_label) is applied, the drawing shows the integer label.
     """
     x = np.zeros(2**N - 1, dtype=float)
     for i in range(1, 2**N):
@@ -395,8 +395,8 @@ def make_x_label_params(N: int) -> np.ndarray:
 
 def extract_rz_sequence(params, simpli_Gray_collection, state, n_qubit, dev_name="default.qubit"):
     """
-    Costruisce il circuito SU_approx_circuit e ritorna la sequenza (in ordine)
-    degli angoli usati nei gate RZ presenti nel tape.
+    Build the circuit SU_approx_circuit and return the (ordered) sequence
+    of the angles used in the RZ gates of the tape.
     """
     dev = qml.device(dev_name, wires=n_qubit)
 
@@ -406,12 +406,12 @@ def extract_rz_sequence(params, simpli_Gray_collection, state, n_qubit, dev_name
                           state=state, n_qubit=n_qubit)
         return qml.state()
 
-    # costruisci il tape senza dover interpretare output
+    # build the tape without having to interpret the output
     tape = construct_tape(circuit)()
 
     rz_angles = []
     for op in tape.operations:
-        # PennyLane usa name="RZ" per qml.RZ
+        # PennyLane uses name="RZ" for qml.RZ
         if op.name == "RZ":
             rz_angles.append(float(op.parameters[0]))
     return rz_angles
@@ -542,19 +542,19 @@ def test_srbb_method_params(dev, n_qubit):
 
 def test_param_order_on_circuit(N: int, state: bool):
     """
-    state=True  -> phase max
-    state=False -> ladder modulo (include RY + blocchi Z per n=2..N)
+    state=True  -> largest phase block
+    state=False -> modulo ladder (includes RY + Z blocks for n=2..N)
     """
     simpli = Simplification_Gray_matrix(Gray_matrix(N-1, False), N)
 
-    # parametri etichetta: se state=True serve len=2^N-1
-    # se state=False serve [RY0] + concatenazione dei blocchi n=2..N
+    # label parameters: if state=True the length must be 2^N-1
+    # if state=False they must be [RY0] + concatenation of the blocks n=2..N
     if state:
         params = make_x_label_params(N)  # len 2^N-1
     else:
-        # costruiamo un params finto coerente col tuo formato:
-        # params[0] = RY iniziale (mettiamo 0), params[1:] = theta_collection_ZETA
-        # theta_collection_ZETA deve contenere concat dei blocchi n=2..N, ciascuno lungo (2^n-1) in ordine naturale.
+        # build dummy params consistent with the expected format:
+        # params[0] = initial RY (set to 0), params[1:] = theta_collection_ZETA
+        # theta_collection_ZETA must contain the concatenation of the blocks n=2..N, each of length (2^n-1) in natural order.
         blocks = []
         for n in range(2, N+1):
             blocks.append(make_x_label_params(n))  # len 2^n-1
@@ -570,15 +570,15 @@ def test_param_order_on_circuit(N: int, state: bool):
     print("-"*70)
 
     if state:
-        expected = expected_rz_labels_for_zblock(N)  # tutte le RZ del blocco max
-        # In modalità phase il blocco Z_N dovrebbe usare esattamente (2^N-1) RZ
+        expected = expected_rz_labels_for_zblock(N)  # all the RZ of the largest block
+        # In phase mode the Z_N block should use exactly (2^N-1) RZ
         print(f"Atteso (count): {len(expected)}  | Misurato (count): {len(rz_measured)}")
         ok_len = (len(expected) == len(rz_measured))
         ok_seq = ok_len and all(int(round(a)) == e for a, e in zip(rz_measured, expected))
 
         print(f"LEN ok: {ok_len} | SEQ ok: {ok_seq}")
         if not ok_seq:
-            # stampa compatta dei primi mismatch
+            # compact print of the first mismatch
             for k, (a, e) in enumerate(zip(rz_measured, expected)):
                 if int(round(a)) != e:
                     print(f"Mismatch k={k}: misurato RZ({a}) vs atteso RZ({e})")
@@ -586,14 +586,14 @@ def test_param_order_on_circuit(N: int, state: bool):
         else:
             print("Sequenza RZ corrisponde all'ordine atteso (label).")
 
-        # stampa prime righe per ispezione manuale
+        # print the first rows for manual inspection
         show = min(20, len(expected))
         print("\nPrime righe (k | misurato | atteso):")
         for k in range(show):
             print(f"{k:>3} | {int(round(rz_measured[k])):>4} | {expected[k]:>4}")
 
     else:
-        # In modalità modulo ci sono più blocchi (n=2..N): stampiamo per blocco.
+        # In modulo mode there are several blocks (n=2..N): print block by block.
         idx = 0
         for n in range(2, N+1):
             expected_n = expected_rz_labels_for_zblock(n)
@@ -603,13 +603,13 @@ def test_param_order_on_circuit(N: int, state: bool):
 
             print(f"\nBlocchetto n={n}: attesi {m} RZ | ok={ok}")
             if not ok:
-                # mostra mismatch
+                # show the mismatch
                 for k, (a, e) in enumerate(zip(measured_n, expected_n)):
                     if a != e:
                         print(f"  Mismatch k={k}: misurato {a} vs atteso {e}")
                         break
             else:
-                # mostra prime 8 per conferma
+                # show the first 8 for confirmation
                 show = min(8, m)
                 print("  prime:", list(zip(measured_n[:show], expected_n[:show])))
 
@@ -627,34 +627,34 @@ if __name__ == "__main__":
     # =========================
     N = 3
     mode = "modulo"             # "phase" or "modulo"
-    use_labels = True          # True -> usa make_x_label_params (RZ mostra 15,8,3,...)
-    do_seq_test = True         # True -> chiama test_param_order_on_circuit
-    draw_circuit = True        # True -> stampa il circuito
+    use_labels = True          # True -> use make_x_label_params (RZ shows 15,8,3,...)
+    do_seq_test = True         # True -> call test_param_order_on_circuit
+    draw_circuit = True        # True -> print the circuit
 
     # =========================
-    # Helpers per params
+    # Helpers for params
     # =========================
     def build_phase_params(N, use_labels=True):
         if use_labels:
             return make_x_label_params(N)  # len = 2^N - 1
-        # dummy numerico
+        # numeric dummy
         return np.arange(1, 2**N) * 0.1
 
     def build_modulo_params(N, use_labels=True, ry0=0.0):
-        # MODULO ladder: params = [RY0] + concat_{n=2..N} (blocchi Z_n)
+        # MODULO ladder: params = [RY0] + concat_{n=2..N} (Z_n blocks)
         blocks = []
         for n in range(2, N + 1):
             if use_labels:
                 blocks.append(make_x_label_params(n))          # len = 2^n - 1
             else:
-                blocks.append(np.arange(1, 2**n) * 0.1)        # dummy per blocco
+                blocks.append(np.arange(1, 2**n) * 0.1)        # dummy for each block
         theta_concat = np.concatenate(blocks) if blocks else np.array([], dtype=float)
         return np.concatenate(([ry0], theta_concat))
 
     # =========================
     # Build Gray simplification
     # =========================
-    # Nota: per N=2 non serve davvero, ma va bene lo stesso
+    # Note: not really needed for N=2, but harmless
     simpli_Gray_collection = Simplification_Gray_matrix(Gray_matrix(N - 1, False), N)
 
     # =========================
