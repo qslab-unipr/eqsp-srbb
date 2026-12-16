@@ -1,29 +1,239 @@
-# SRBB-based quantum state preparation: optimization strategies and distributed training
+# Variational QSP-SRBB: optimization strategies and distributed training
 
-Variational quantum state preparation with the SRBB decomposition (QSP-SRBB), trained level by level. This folder
-holds two lines of work built on the same sequential pipeline, their combination, and the published results:
+Variational quantum state preparation with the SRBB decomposition (QSP-SRBB), trained level by level. An *N*-qubit
+state is prepared by one variational block per level (2, 3, ..., *N* qubits) for the moduli of the amplitudes and, for
+complex states, one more block on *N* qubits for the phases. Each block is trained independently of the others.
+
+The folder contains four versions of the training, the scripts to run them and their reference results:
 
 | version | entry point | what changes |
 |---|---|---|
-| sequential baseline | `main.py` → `eval.py` | original per-level training (Adam) |
-| optimization strategies | `main.py --strategy <name>` → `strategies/<name>.py` | training schedule of each level |
-| distributed | `python -m qsp_hpc.run` | levels in parallel (MPI groups) + data parallelism inside a level |
-| joint | `python -m qsp_hpc.run --strategy <name>` | distributed training with the strategies |
+| sequential | `main.py` | original training of each level (Adam) |
+| optimization strategies | `main.py --strategy <name>` | training schedule of each level |
+| distributed | `python -m qsp_hpc.run` | levels in parallel over groups of MPI ranks, data parallelism inside a level |
+| joint | `python -m qsp_hpc.run --strategy <name>` | distributed training with the optimization strategies |
 
-## Layout
+Contents: [Quick start](#quick-start-on-a-single-machine) · [Cluster setup](#cluster-setup) ·
+[Reproducing the experiments](#reproducing-the-experiments) · [Reading the results](#reading-the-results) ·
+[Reference results](#reference-results) · [Options](#options) · [Code layout](#code-layout) ·
+[Known issues](#known-issues)
 
+All commands are run from this folder (`qsp-srbb-hpc/`).
+
+## Quick start on a single machine
+
+Requirements: Python 3.10 and an MPI library (Open MPI or MPICH).
+
+```bash
+python3.10 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+export MPLBACKEND=Agg OMP_NUM_THREADS=1      # no plot windows, one thread per MPI rank
+python -m pytest tests -q                    # expected: 70 passed, 1 xfailed
 ```
-main.py, eval.py, qsp_srbb_circuit.py, utils.py, losses.py, config.py, debug_config.py   sequential pipeline
-circuits/, configs/          ideal circuits; state configs (state_config_N: real states, state_config_c_N: complex)
-strategies/                  sequential pipeline with a modified training: cosine, plateau, gd_switch, curriculum, restart
-qsp_hpc/                     distributed training (run, training, tasks, schedule, plan, assemble, collect)
-slurm/                       environment and job scripts
-experiments/                 submission scripts: sequential/, distributed/, joint/
-results/                     results of the published experiments (see Results)
-tests/                       python -m pytest tests -q
+
+**1. Distributed run**, 4 qubits, moduli and phases, 4 MPI ranks (about 10 s on a laptop):
+
+```bash
+mpirun -np 4 python -m qsp_hpc.run --state_config configs/state_config_c_4.py --state True \
+    --backend vectorized --run_name quick
 ```
 
-## Strategies
+The run ends with the final metrics and the path of its JSON file in `results_hpc/quick/`. This is the same problem as
+`results/distributed/campA2f_N4/N4_rep0_*.json`: the trace distance must be about 1e-15 and the trained parameters must
+agree with the published ones up to rounding, although those were obtained on 32 ranks.
+
+**2. Joint run**, same problem with a strategy, then the summary of the two runs:
+
+```bash
+mpirun -np 4 python -m qsp_hpc.run --state_config configs/state_config_c_4.py --state True \
+    --backend vectorized --run_name quick --strategy cosine
+python -m qsp_hpc.collect results_hpc/quick
+```
+
+**3. Sequential run**, 2 qubits, moduli only (about 1 min):
+
+```bash
+python main.py --state_config configs/state_config_2.py
+```
+
+Without `mpi4py`, `qsp_hpc` runs serially. If the pinned SciPy cannot be imported on a recent macOS, use Python 3.11 and
+`pip install "scipy>=1.16"`: the test suite gives the same result.
+
+## Cluster setup
+
+The scripts are written for SLURM and for the cluster used in the experiments. On another cluster, first edit:
+
+| file | what to adapt |
+|---|---|
+| `slurm/env.sh` | `module load miniconda3`, `MPI_MODULES` (default `gnu8/8.3.0 openmpi4/4.1.8`) |
+| `slurm/*.sbatch` | `--partition`, `--qos`; `--constraint` in `qsp_dist.sbatch`; `--nodelist` in `qsp_seq.sbatch` |
+| `experiments/distributed/submit_scaling.sh` | `ACCOUNT` and `QOS` (also as environment variables) |
+
+The submission scripts assume 32 cores per node. Then create and check the environment, one job after the other:
+
+```bash
+sbatch slurm/make_env.sbatch      # conda environment "qsp_srbb", mpi4py compiled against the cluster MPI
+sbatch slurm/check_env.sbatch     # after the first job: MPI on two nodes and test suite
+```
+
+`make_env.sbatch` deletes and recreates an existing environment with the same name; use another one with
+`export ENV_NAME=<name>` before every submission. The last line of the `check_env.o<jobid>` log must be
+`Environment qsp_srbb OK`.
+
+## Reproducing the experiments
+
+Every experiment uses 50 epochs (except where a strategy or early stopping changes them), 1000 training states, batch
+size 64, learning rate 0.01 and the fidelity loss. *Moduli* experiments prepare random real positive states
+(`configs/state_config_<N>.py`), *moduli + phases* experiments random complex states (`configs/state_config_c_<N>.py`).
+
+The scripts submit one job array per configuration, one array task per repetition. To try a script with a few jobs,
+restrict it with the environment variables listed in its header, for example `QUBITS=2 REPS=1`.
+
+### 1. Sequential training and optimization strategies
+
+6 cores and 64 GB per run, time limit 3 days.
+
+| experiment | command | runs per *N* | reference results |
+|---|---|---|---|
+| moduli | `bash experiments/sequential/submit.sh` | 20 | `results/sequential/moduli/` |
+| moduli + phases | `PHASE=1 bash experiments/sequential/submit.sh` | 30 | `results/sequential/phase/` |
+| `cosine`, `curriculum`, `restart` | `STRATEGY=<name> PHASE=1 bash experiments/sequential/submit.sh` | 30 | `results/strategies/<name>/` |
+| `plateau`, `gd_switch` | `QUBITS="6 7 8" STRATEGY=<name> PHASE=1 bash experiments/sequential/submit.sh` | 30 | `results/strategies/<name>/` |
+
+The default is *N* = 2, ..., 8. The results are in the SLURM logs `seq_<strategy>[_phase]_<N>.o<jobid>`, written in this
+folder. The sequential version does not fix the random seed: every run draws a new target state, so compare medians over
+the repetitions and not single runs.
+
+### 2. Distributed training
+
+5 repetitions per configuration, exclusive AMD EPYC 7282 nodes with 32 cores. The sets are:
+
+| set | kernel | phases | options |
+|---|---|---|---|
+| `A`, `Af` | `reference`: original simulation, one sample at a time | no, yes | |
+| `A2`, `A2f` | `vectorized`: same loss, simulated on the whole batch | no, yes | |
+| `B`, `Bf` | `vectorized` | no, yes | `--keep_best True`, with `--patience 0` and `--patience 5` |
+
+**32 cores.** The larger problems need more memory and time than the default (32 GB, 4 h):
+
+```bash
+# original kernel
+for SET in A Af; do
+    bash experiments/distributed/submit_campaign.sh $SET                                        # N = 2..8
+    QUBITS=9 MEM=64G LIMIT=12:00:00 bash experiments/distributed/submit_campaign.sh $SET
+    RANKS=32 MEM=96G LIMIT=1-12:00:00 bash experiments/distributed/submit_scaling.sh $SET 10    # up to 28 h
+done
+
+# vectorized kernel, without and with --keep_best
+for SET in A2 A2f B Bf; do
+    QUBITS="2 3 4 5 6 7 8 9 10" bash experiments/distributed/submit_campaign.sh $SET
+    QUBITS=11 MEM=64G bash experiments/distributed/submit_campaign.sh $SET
+    QUBITS=12 MEM=128000M LIMIT=12:00:00 bash experiments/distributed/submit_campaign.sh $SET   # up to 3 h
+done
+```
+
+**1 core**, baseline of the speedups, *N* = 2, ..., 8 (up to 15 h):
+
+```bash
+SEQ=1 PAR=0 bash experiments/distributed/submit_campaign.sh Af
+```
+
+**64, 96 and 192 cores** (2, 3 and 6 nodes):
+
+```bash
+bash experiments/distributed/submit_scaling.sh Af 8
+bash experiments/distributed/submit_scaling.sh Af 10                                  # up to 23.5 h, limit 24 h
+RANKS=64 MEM=120G bash experiments/distributed/submit_scaling.sh A2f 12
+RANKS="96 192" bash experiments/distributed/submit_scaling.sh A2f 12
+```
+
+The results are in `results_hpc/<run_name>/`, one JSON per run, with the same folder names as in `results/distributed/`
+(`campA_N8`, `keepbestf_N12_p5`, ...). The target state depends only on `--seed` and `--rep_index`, and the training data
+and initial parameters of a level only on its seed. Therefore repetition *r* is the same problem for every kernel, option
+and number of cores, and a run gives the published numbers up to floating-point summation order.
+
+Two more scripts cover cases without reference results here: `submit_strong_scaling.sh` (fixed problem on 1 to 128
+cores, with and without level parallelism) and `submit_multijob.sh` (levels split over several jobs, for sites that
+limit the cores of a job). Their usage is in the header of each script.
+
+### 3. Joint experiments
+
+Vectorized kernel on 32 cores, all the strategies with and without `--keep_best`, moduli + phases, 5 repetitions:
+
+```bash
+QUBITS=4 REPS=1 LIMIT=00:20:00 bash experiments/joint/submit_joint.sh     # check, 12 short jobs
+bash experiments/joint/submit_joint.sh                                    # N = 6, 8, 10
+python -m qsp_hpc.collect results_hpc/jointf_N8                           # summary of one N
+```
+
+The runs with `--strategy none --keep_best False` are the distributed baseline and have the same target states as
+`campA2f`. Reference results of the joint experiments are not included yet.
+
+## Reading the results
+
+**Distributed and joint runs.** Each JSON holds the arguments, target state, execution plan, trained parameters, loss
+history, timings of each level, final metrics and the hardware and software of the run. To summarize a folder:
+
+```bash
+python -m qsp_hpc.collect results_hpc/campA2f_N8              # or results/distributed/campA2f_N8
+```
+
+prints one line per configuration and writes `runs.csv` (one row per run) and `summary.csv` (medians) in that folder.
+`makespan` is the training time in seconds. `speedup` refers to the 1-core runs in the same folder and is `nan` when
+there are none.
+
+**Sequential runs.** The last lines of each log contain the trace distance and the run time:
+
+```bash
+grep -h "Trace Distance Error (PennyLane)" results/sequential/phase/eqsp_srbb_phase_6.o* | awk '{print $NF}' | sort -g
+grep -h "Elapsed" results/sequential/phase/eqsp_srbb_phase_6.o*
+```
+
+## Reference results
+
+`results/` contains the outputs of the experiments above. User names and home paths were replaced by `<user>` and conda
+environment names by `<env>`; nothing else was changed.
+
+| folder | content |
+|---|---|
+| `results/sequential/moduli/` | *N* = 2..8, 20 logs per *N* |
+| `results/sequential/phase/` | *N* = 2..7, 30 logs per *N*; *N* = 8, 19 logs, one without final result |
+| `results/strategies/{cosine,curriculum,restart}/` | *N* = 2..8, 30 logs per *N* |
+| `results/strategies/{plateau,gd_switch}/` | *N* = 6..8, 30 logs per *N* |
+| `results/distributed/camp{A,Af}_N<N>/` | *N* = 2..10, 32 cores; `campAf` also 1 core (*N* = 2..8) and 64, 96, 192 cores (*N* = 8, 10) |
+| `results/distributed/camp{A2,A2f}_N<N>/` | *N* = 2..12, 32 cores; `campA2f_N12` also 64, 96, 192 cores |
+| `results/distributed/keepbest{,f}_N<N>_p{0,5}/` | sets `B` and `Bf`, *N* = 2..12, 32 cores |
+
+Some runs of the strategies have no final result or no run time: see [Known issues](#known-issues). The original kernel
+did not finish within 48 h with 11 qubits and needs more than 500 GB with 12, so `campA` and `campAf` stop at *N* = 10.
+
+The following medians can be used to check a reproduction.
+
+**Moduli + phases, median training time** (sequential: whole run, 6 cores):
+
+| *N* | sequential | `Af`, 1 core | `Af`, 32 cores | `A2f`, 32 cores |
+|---|---|---|---|---|
+| 2 | 460 s | 445 s | 17 s | 3 s |
+| 4 | 2353 s | 2274 s | 93 s | 12 s |
+| 6 | 3.0 h | 2.8 h | 365 s | 54 s |
+| 8 | 13.5 h | 14.3 h | 2031 s | 256 s |
+| 10 | | | 28.0 h | 1547 s |
+| 12 | | | | 2.8 h |
+
+**Moduli + phases, median trace distance** from the target state:
+
+| *N* | sequential | `cosine` | `plateau` | `gd_switch` | `curriculum` | `restart` | `A2f` | `Bf`, patience 0 |
+|---|---|---|---|---|---|---|---|---|
+| 6 | 1.3e-4 | 1.8e-11 | 3.4e-8 | 8.8e-14 | 1.5e-3 | 2.8e-4 | 5.3e-4 | 1.7e-9 |
+| 7 | 1.3e-3 | 4.7e-12 | 4.4e-8 | 1.3e-13 | 2.8e-3 | 1.3e-3 | 1.2e-3 | 4.9e-10 |
+| 8 | 3.1e-3 | 3.9e-11 | 6.7e-8 | 1.4e-3 | 4.5e-3 | 3.0e-3 | 3.1e-3 | 2.2e-9 |
+
+The columns from sequential to `restart` are medians over the logs with a final result (at most 30 random states), the
+last two over 5 states.
+
+## Options
+
+Optimization strategies (`--strategy`), with the same constants in the sequential and distributed versions:
 
 | name | training of a level |
 |---|---|
@@ -34,106 +244,49 @@ tests/                       python -m pytest tests -q
 | `curriculum` | targets with the first 2, 4, ..., 2^k phases (others set to 0), 15 epochs each, warm start, then the full target |
 | `restart` | at epoch 15, if the gate fidelity is < 0.9999, new training set and initial parameters (≤ 5 restarts per level, ≤ 3 for the phases) |
 
-In the distributed version the strategies use the same constants. The loss after Allreduce is identical on every
-rank, so learning-rate schedules and plateau detection agree across ranks; the restart decision is taken on rank 0
-and broadcast, and the new data and parameters are drawn from `(task seed, attempt)`. With one rank, `cosine`,
-`plateau` and `gd_switch` reproduce the sequential `training()` bitwise (`tests/`). Difference: in the distributed
-`restart` the last attempt always runs to the end.
+Main options of `python -m qsp_hpc.run` (the full list is in `--help`):
 
-## Environment
-
-Python 3.10, pinned packages in `requirements.txt`. On the cluster (from the repository root):
-
-```bash
-sbatch slurm/make_env.sbatch      # conda env "qsp_srbb", mpi4py built against gnu8/openmpi4 (slurm/env.sh)
-sbatch slurm/check_env.sbatch     # MPI on 2 nodes + test suite
-```
-
-Locally: `pip install -r requirements.txt` (mpi4py needs an MPI library; without it qsp_hpc runs serially).
-
-## Reproducing the experiments
-
-All scripts are submitted from the repository root.
-
-**Sequential** (20 repetitions, 30 with phases, 6 cores and 64 GB per run, `slurm/qsp_seq.sbatch`; output in the SLURM `.o` logs):
-
-```bash
-bash experiments/sequential/submit.sh                       # moduli, N = 2..8
-PHASE=1 bash experiments/sequential/submit.sh               # moduli + phases
-STRATEGY=cosine bash experiments/sequential/submit.sh       # any strategy, with or without PHASE=1
-```
-
-**Distributed** (5 repetitions paired by target state, exclusive AMD EPYC 7282 nodes, `slurm/qsp_dist.sbatch`;
-one JSON per run in `results_hpc/<run_name>/`):
-
-```bash
-bash experiments/distributed/submit_campaign.sh A2f         # sets A, A2, B and their phase variants Af, A2f, Bf
-SEQ=1 PAR=0 bash experiments/distributed/submit_campaign.sh A2   # 1-core runs of the same code
-bash experiments/distributed/submit_scaling.sh A2f 12       # 64, 96, 192 cores (account g_qslab, QOS cpu_g)
-bash experiments/distributed/submit_strong_scaling.sh 8 reference 50
-bash experiments/distributed/submit_multijob.sh configs/state_config_8.py reference 50 64
-```
-
-Sets: `A` original per-sample kernel, `A2` vectorized kernel, `B` vectorized with `--keep_best` (parameters with
-the lowest mini-batch loss) and `--patience 0/5`.
-
-**Joint** (vectorized kernel, 32 cores, every strategy with and without `--keep_best`, moduli + phases):
-
-```bash
-bash experiments/joint/submit_joint.sh                      # N = 6, 8, 10
-python -m qsp_hpc.collect results_hpc/jointf_N8             # runs.csv, summary.csv
-```
-
-## Outputs
-
-`qsp_hpc.run` writes `results_hpc/<run_name>/N<N>_rep<r>_P<ranks>_G<groups>_<backend>_<jobid>.json` with the
-arguments, target state, execution plan, trained parameters, loss history, per-task timings, final metrics
-(infidelity of moduli and state, trace distance) and the hardware and software environment. The target state depends
-only on `(--seed, --rep_index)`, the data and initial parameters of a level only on its seed, so a run gives the
-same numbers, up to floating-point summation order, for any number of ranks and groups.
-
-## Results
-
-User names and home paths were replaced by `<user>`, conda environment names by `<env>`; nothing else was changed.
-
-**`results/sequential/`**: SLURM logs of the sequential pipeline (`main.py`), one `.o` file per run, with the lines
-`Trace Distance Error (PennyLane)` and `Elapsed`.
-
-| folder | command | runs |
+| option | default | meaning |
 |---|---|---|
-| `moduli/` | `bash experiments/sequential/submit.sh` | N = 2..8, 20 per N |
-| `phase/` | `PHASE=1 bash experiments/sequential/submit.sh` | N = 2..7: 30 per N, N = 8: 19 |
+| `--state_config` | required | number of qubits and type of target state, see `configs/` |
+| `--state` | `False` | `True`: train the phases too |
+| `--backend` | `reference` | simulation kernel, `reference` or `vectorized` |
+| `--groups` | 0 | groups of ranks training different levels; 0: chosen automatically, 1: one level at a time |
+| `--strategy` | `none` | optimization strategy |
+| `--keep_best` | `False` | return the parameters with the lowest mini-batch loss instead of the last ones |
+| `--patience` | 0 | stop a level after this many epochs without a new best loss; 0: never |
+| `--rep_index`, `--seed` | 0, 1234 | select the target state, the data and the initial parameters |
+| `--run_name` | from the config | folder of the results in `results_hpc/` |
 
-**`results/strategies/<name>/`**: the same logs for the sequential pipeline with an optimization strategy, moduli +
-phases on complex states, 30 repetitions per N: `STRATEGY=<name> PHASE=1 bash experiments/sequential/submit.sh`.
+In `main.py` the values in the state config (`n_qubits`, `epochs`, `run_name`) take precedence over the command line, and
+`--state` must be omitted for moduli only: any value, also `False`, is read as true.
 
-| folder | N | notes |
-|---|---|---|
-| `cosine/` | 2..8 | |
-| `curriculum/` | 2..8 | |
-| `restart/` | 2..8 | 3 runs stop with `TypeError` (see Known issues) |
-| `plateau/` | 6..8 | |
-| `gd_switch/` | 6..8 | 17 runs at N = 6 stopped before printing any result |
+With one rank, the distributed `cosine`, `plateau` and `gd_switch` reproduce the sequential training bitwise (`tests/`).
+With several ranks, every rank sees the same loss, so the schedules stay synchronized; the restart decision is taken on
+rank 0 and broadcast.
 
-**`results/distributed/<set>_N<N>/`**: one JSON per run (see Outputs), 5 repetitions paired by target state,
-exclusive AMD EPYC 7282 nodes, 50 epochs, batch 64, lr 0.01, 1000 training states.
+## Code layout
 
-| set | command | kernel | phases | N | ranks |
-|---|---|---|---|---|---|
-| `campA` | `submit_campaign.sh A` | reference | no | 2..10 | 32 |
-| `campA2` | `submit_campaign.sh A2` | vectorized | no | 2..12 | 32 |
-| `campAf` | `submit_campaign.sh Af` (`SEQ=1` for 1 rank), `submit_scaling.sh Af` | reference | yes | 2..10 | 1, 32, 64, 96, 192 |
-| `campA2f` | `submit_campaign.sh A2f`, `submit_scaling.sh A2f` | vectorized | yes | 2..12 | 32, 64, 96, 192 |
-| `keepbest` (`_p0`, `_p5`) | `submit_campaign.sh B` | vectorized + `--keep_best`, `--patience 0/5` | no | 2..12 | 32 |
-| `keepbestf` (`_p0`, `_p5`) | `submit_campaign.sh Bf` | vectorized + `--keep_best`, `--patience 0/5` | yes | 2..12 | 32 |
-
-The reference kernel at 11 qubits did not finish within 48 h and at 12 qubits exceeds the 500 GB per job, so `campA`
-and `campAf` stop at N = 10. `python -m qsp_hpc.collect results/distributed/<set>_N<N>` writes the CSV summaries.
+```
+main.py, eval.py             sequential pipeline: command line, training and evaluation
+qsp_srbb_circuit.py          SRBB circuits
+utils.py, losses.py          classical precomputation, data sets, loss functions
+config.py, debug_config.py   simulator device, debug output
+circuits/, configs/          ideal circuits; state configs (state_config_<N>: real, state_config_c_<N>: complex)
+strategies/                  sequential pipeline with a modified training, one file per strategy
+qsp_hpc/                     distributed training: run, training, tasks, schedule, plan, assemble, collect
+slurm/                       environment and job scripts
+experiments/                 submission scripts: sequential/, distributed/, joint/
+results/                     reference results
+tests/                       test suite
+```
 
 ## Known issues
 
-- `strategies/restart.py`: when the last attempt also falls below the fidelity threshold, `training()` returns
-  `U_approx = None` and `eval()` fails (`TypeError`). The distributed `restart` does not have this problem.
-- `strategies/{cosine,plateau,gd_switch,restart}.py`: at the end of `eval()` the circuit is drawn with
-  `qml.draw_mpl`; from 6 qubits the image exceeds the matplotlib size limit and the run stops with `ValueError` after
-  the metrics are printed, before the `Elapsed` line, so those logs have no run time.
+- `strategies/restart.py`: when the last attempt also falls below the fidelity threshold, the run stops with a
+  `TypeError` (3 of the runs in `results/strategies/restart/`). The distributed `restart` always completes the last
+  attempt and does not have this problem.
+- `strategies/{cosine,plateau,gd_switch,restart}.py`: from 6 qubits, the drawing of the final circuit can exceed the
+  matplotlib size limit. The run then stops with a `ValueError` after printing the metrics and before the `Elapsed`
+  line, so 240 of the logs have no run time.
+- 17 logs of `gd_switch` with 6 qubits stop before printing any result.
