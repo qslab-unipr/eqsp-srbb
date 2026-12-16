@@ -166,6 +166,9 @@ bash experiments/joint/submit_joint.sh                                    # N = 
 python -m qsp_hpc.collect results_hpc/jointf_N8                           # summary of one N
 ```
 
+The full set is 180 jobs. `gd_switch` ends with full-batch steps, which need about 5 GB per rank at 10 qubits: the script
+requests 200 GB for those jobs, and `ACCOUNT` and `QOS` select an account that allows it, if the default one does not.
+
 The runs with `--strategy none --keep_best False` are the distributed baseline and have the same target states as
 `campA2f`. Reference results of the joint experiments are not included yet.
 
