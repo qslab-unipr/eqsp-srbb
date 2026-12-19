@@ -1,0 +1,804 @@
+{
+ "args": {
+  "state_config": "configs/state_config_c_2.py",
+  "n_qubits": 2,
+  "epochs": 50,
+  "run_name": "campAf_N2",
+  "batch_size": 64,
+  "lr": 0.01,
+  "loss": "fidelity",
+  "num_samples": 1000,
+  "state": true,
+  "backend": "reference",
+  "groups": 0,
+  "cost_base": 2.0,
+  "serial_fraction": 0.01,
+  "seed": 1234,
+  "rep_index": 4,
+  "keep_best": false,
+  "patience": 0,
+  "only_tasks": null,
+  "out": "/hpc/home/<user>/results_hpc"
+ },
+ "n_qubits": 2,
+ "n_ranks": 1,
+ "n_groups": 1,
+ "n_jobs": 1,
+ "idle_ranks": [],
+ "partial": false,
+ "selected_task_ids": [
+  0,
+  1
+ ],
+ "target_state": [
+  [
+   0.7423708428871263,
+   -0.04196257579064923
+  ],
+  [
+   0.21271174185975297,
+   -0.4950148768061338
+  ],
+  [
+   -0.214716507302133,
+   0.1136599663047889
+  ],
+  [
+   -0.12610530447201296,
+   -0.28620682419407467
+  ]
+ ],
+ "theta_vector": [
+  0.4071877811278848,
+  0.6270471818305074,
+  0.9103738879426062
+ ],
+ "alpha_total": -1.7089165209567798,
+ "tasks": [
+  {
+   "task_id": 0,
+   "kind": "mod",
+   "n_qubits": 2,
+   "seed": 2379067993,
+   "cost": 4.0,
+   "target_phases": [
+    -0.6270471818305074,
+    0.6270471818305074,
+    -0.9103738879426062,
+    0.9103738879426062
+   ]
+  },
+  {
+   "task_id": 1,
+   "kind": "phase",
+   "n_qubits": 2,
+   "seed": 3662682475,
+   "cost": 4.0,
+   "target_phases": [
+    1.652451520565549,
+    0.5439716030871894,
+    -1.9195263311385098,
+    -0.2768967925142284
+   ]
+  }
+ ],
+ "plan": [
+  {
+   "group_id": 0,
+   "ranks": [
+    0
+   ],
+   "task_ids": [
+    0,
+    1
+   ],
+   "cost": 8.0,
+   "predicted_time": 8.0,
+   "measured_time": 445.382088285
+  }
+ ],
+ "predicted_makespan": 8.0,
+ "results": [
+  {
+   "task_id": 0,
+   "kind": "mod",
+   "n_qubits": 2,
+   "seed": 2379067993,
+   "n_ranks": 1,
+   "n_steps": 800,
+   "epochs_run": 50,
+   "history": [
+    {
+     "epoch": 0,
+     "last_batch_cost": 0.1492945859413259,
+     "mean_cost": 0.21371815780755532
+    },
+    {
+     "epoch": 1,
+     "last_batch_cost": 0.08567226060733295,
+     "mean_cost": 0.13053146517633205
+    },
+    {
+     "epoch": 2,
+     "last_batch_cost": 0.04159710703373276,
+     "mean_cost": 0.06797155266053186
+    },
+    {
+     "epoch": 3,
+     "last_batch_cost": 0.016906373665076364,
+     "mean_cost": 0.02956211273663239
+    },
+    {
+     "epoch": 4,
+     "last_batch_cost": 0.00575054988469603,
+     "mean_cost": 0.010713476585759102
+    },
+    {
+     "epoch": 5,
+     "last_batch_cost": 0.0016052460140441483,
+     "mean_cost": 0.0032524965095230853
+    },
+    {
+     "epoch": 6,
+     "last_batch_cost": 0.0003402674118488713,
+     "mean_cost": 0.0008051609310860266
+    },
+    {
+     "epoch": 7,
+     "last_batch_cost": 4.609416161964197e-05,
+     "mean_cost": 0.00014657666647163698
+    },
+    {
+     "epoch": 8,
+     "last_batch_cost": 2.5467763507397434e-06,
+     "mean_cost": 1.549513821739654e-05
+    },
+    {
+     "epoch": 9,
+     "last_batch_cost": 2.6689306101834733e-07,
+     "mean_cost": 6.03671821716072e-07
+    },
+    {
+     "epoch": 10,
+     "last_batch_cost": 2.8765841589006856e-07,
+     "mean_cost": 3.291913244544541e-07
+    },
+    {
+     "epoch": 11,
+     "last_batch_cost": 4.650063338551558e-08,
+     "mean_cost": 1.5420521729328507e-07
+    },
+    {
+     "epoch": 12,
+     "last_batch_cost": -1.9760394109891166e-08,
+     "mean_cost": -1.7135586229469204e-09
+    },
+    {
+     "epoch": 13,
+     "last_batch_cost": -1.9208326956787758e-08,
+     "mean_cost": -1.9983290958829406e-08
+    },
+    {
+     "epoch": 14,
+     "last_batch_cost": -1.7085427012064612e-08,
+     "mean_cost": -1.9173342718278168e-08
+    },
+    {
+     "epoch": 15,
+     "last_batch_cost": -1.9373444715142797e-08,
+     "mean_cost": -2.071018300746526e-08
+    },
+    {
+     "epoch": 16,
+     "last_batch_cost": -1.972327968169374e-08,
+     "mean_cost": -2.0442070844351944e-08
+    },
+    {
+     "epoch": 17,
+     "last_batch_cost": -1.916757029207794e-08,
+     "mean_cost": -2.0491012268746e-08
+    },
+    {
+     "epoch": 18,
+     "last_batch_cost": -2.1745176648213516e-08,
+     "mean_cost": -2.0529554683795457e-08
+    },
+    {
+     "epoch": 19,
+     "last_batch_cost": -2.076171635168045e-08,
+     "mean_cost": -2.1174989271689414e-08
+    },
+    {
+     "epoch": 20,
+     "last_batch_cost": -1.8782670624384323e-08,
+     "mean_cost": -2.075352033698019e-08
+    },
+    {
+     "epoch": 21,
+     "last_batch_cost": -1.9169494375192996e-08,
+     "mean_cost": -2.0530458846087367e-08
+    },
+    {
+     "epoch": 22,
+     "last_batch_cost": -1.9847025040098388e-08,
+     "mean_cost": -2.0832559603127868e-08
+    },
+    {
+     "epoch": 23,
+     "last_batch_cost": -1.949620261898488e-08,
+     "mean_cost": -2.0184689139167085e-08
+    },
+    {
+     "epoch": 24,
+     "last_batch_cost": -1.7987762601645586e-08,
+     "mean_cost": -2.050364426718805e-08
+    },
+    {
+     "epoch": 25,
+     "last_batch_cost": -2.1498927693652803e-08,
+     "mean_cost": -2.028983889582059e-08
+    },
+    {
+     "epoch": 26,
+     "last_batch_cost": -1.7050654355088567e-08,
+     "mean_cost": -2.0076559760018665e-08
+    },
+    {
+     "epoch": 27,
+     "last_batch_cost": -1.980395961109771e-08,
+     "mean_cost": -2.0714926748325452e-08
+    },
+    {
+     "epoch": 28,
+     "last_batch_cost": -1.814083895879115e-08,
+     "mean_cost": -2.088417469380162e-08
+    },
+    {
+     "epoch": 29,
+     "last_batch_cost": -2.007908074808107e-08,
+     "mean_cost": -2.0131511162474817e-08
+    },
+    {
+     "epoch": 30,
+     "last_batch_cost": -2.0043658577328926e-08,
+     "mean_cost": -2.061697726520907e-08
+    },
+    {
+     "epoch": 31,
+     "last_batch_cost": -1.7947873709456273e-08,
+     "mean_cost": -2.0028462379122895e-08
+    },
+    {
+     "epoch": 32,
+     "last_batch_cost": -1.968092109838615e-08,
+     "mean_cost": -2.0604567912583734e-08
+    },
+    {
+     "epoch": 33,
+     "last_batch_cost": -2.063664972240531e-08,
+     "mean_cost": -2.0683848153766476e-08
+    },
+    {
+     "epoch": 34,
+     "last_batch_cost": -1.818383844609528e-08,
+     "mean_cost": -2.002575575877838e-08
+    },
+    {
+     "epoch": 35,
+     "last_batch_cost": -1.8561250780813053e-08,
+     "mean_cost": -2.059106396726934e-08
+    },
+    {
+     "epoch": 36,
+     "last_batch_cost": -1.8056777945085755e-08,
+     "mean_cost": -2.041898233182647e-08
+    },
+    {
+     "epoch": 37,
+     "last_batch_cost": -1.915574763811101e-08,
+     "mean_cost": -2.0329016645233288e-08
+    },
+    {
+     "epoch": 38,
+     "last_batch_cost": -2.0203094469595227e-08,
+     "mean_cost": -2.058938384941894e-08
+    },
+    {
+     "epoch": 39,
+     "last_batch_cost": -1.9563924447130175e-08,
+     "mean_cost": -2.0139841083125636e-08
+    },
+    {
+     "epoch": 40,
+     "last_batch_cost": -2.011415377034531e-08,
+     "mean_cost": -2.015221451608963e-08
+    },
+    {
+     "epoch": 41,
+     "last_batch_cost": -1.9264642597827118e-08,
+     "mean_cost": -2.0645635795662336e-08
+    },
+    {
+     "epoch": 42,
+     "last_batch_cost": -1.7895227311104377e-08,
+     "mean_cost": -2.0044094060792452e-08
+    },
+    {
+     "epoch": 43,
+     "last_batch_cost": -1.8551802066779643e-08,
+     "mean_cost": -2.0668667424913675e-08
+    },
+    {
+     "epoch": 44,
+     "last_batch_cost": -2.0164046232729048e-08,
+     "mean_cost": -2.063045623167635e-08
+    },
+    {
+     "epoch": 45,
+     "last_batch_cost": -2.0253627053268275e-08,
+     "mean_cost": -2.0527718134480052e-08
+    },
+    {
+     "epoch": 46,
+     "last_batch_cost": -1.9753183910786732e-08,
+     "mean_cost": -2.007235449874925e-08
+    },
+    {
+     "epoch": 47,
+     "last_batch_cost": -2.1378142750494432e-08,
+     "mean_cost": -2.0922533065532294e-08
+    },
+    {
+     "epoch": 48,
+     "last_batch_cost": -2.020677478120625e-08,
+     "mean_cost": -2.0242157154452822e-08
+    },
+    {
+     "epoch": 49,
+     "last_batch_cost": -2.1615766548910286e-08,
+     "mean_cost": -2.1190867237211655e-08
+    }
+   ],
+   "final_cost": -2.1615766548910286e-08,
+   "best_cost": -2.42744385252347e-08,
+   "best_epoch": 20,
+   "keep_best": false,
+   "params": [
+    -0.2833267061120987,
+    2.9322432089983888e-18,
+    1.5374210697731137
+   ],
+   "param_divergence_across_ranks": 0.0,
+   "time_setup": 0.008370986,
+   "time_train": 222.548087227,
+   "time_allreduce": 0.01340024300018372,
+   "gate_fidelity": 0.9999999999999998,
+   "time_eval": 0.0019612370000174906,
+   "time_total": 222.55875554,
+   "group_id": 0,
+   "finished_at": 222.55893629899998
+  },
+  {
+   "task_id": 1,
+   "kind": "phase",
+   "n_qubits": 2,
+   "seed": 3662682475,
+   "n_ranks": 1,
+   "n_steps": 800,
+   "epochs_run": 50,
+   "history": [
+    {
+     "epoch": 0,
+     "last_batch_cost": 0.7561291072819547,
+     "mean_cost": 0.7370185766135338
+    },
+    {
+     "epoch": 1,
+     "last_batch_cost": 0.7346519299225626,
+     "mean_cost": 0.7060981046896994
+    },
+    {
+     "epoch": 2,
+     "last_batch_cost": 0.7131283944444168,
+     "mean_cost": 0.6744754585449187
+    },
+    {
+     "epoch": 3,
+     "last_batch_cost": 0.6938214857595194,
+     "mean_cost": 0.6456686232468
+    },
+    {
+     "epoch": 4,
+     "last_batch_cost": 0.6734475576001041,
+     "mean_cost": 0.620546903069253
+    },
+    {
+     "epoch": 5,
+     "last_batch_cost": 0.6332600327512813,
+     "mean_cost": 0.5900875627410739
+    },
+    {
+     "epoch": 6,
+     "last_batch_cost": 0.541164245516975,
+     "mean_cost": 0.5285955502772941
+    },
+    {
+     "epoch": 7,
+     "last_batch_cost": 0.39707308362167243,
+     "mean_cost": 0.41721227479682826
+    },
+    {
+     "epoch": 8,
+     "last_batch_cost": 0.24651329635956323,
+     "mean_cost": 0.28063516418594703
+    },
+    {
+     "epoch": 9,
+     "last_batch_cost": 0.13186079966663938,
+     "mean_cost": 0.16203759737979492
+    },
+    {
+     "epoch": 10,
+     "last_batch_cost": 0.06326314326386061,
+     "mean_cost": 0.08312855667870861
+    },
+    {
+     "epoch": 11,
+     "last_batch_cost": 0.028147127841885066,
+     "mean_cost": 0.03931930356401249
+    },
+    {
+     "epoch": 12,
+     "last_batch_cost": 0.011698874935265197,
+     "mean_cost": 0.01728624538298661
+    },
+    {
+     "epoch": 13,
+     "last_batch_cost": 0.004507360337768343,
+     "mean_cost": 0.00699716323834734
+    },
+    {
+     "epoch": 14,
+     "last_batch_cost": 0.0015610516717651291,
+     "mean_cost": 0.0025752981494120775
+    },
+    {
+     "epoch": 15,
+     "last_batch_cost": 0.0004596805891590533,
+     "mean_cost": 0.0008349723402930311
+    },
+    {
+     "epoch": 16,
+     "last_batch_cost": 0.00010801868524933645,
+     "mean_cost": 0.00022620629193133055
+    },
+    {
+     "epoch": 17,
+     "last_batch_cost": 1.8490218301045468e-05,
+     "mean_cost": 4.763474606469123e-05
+    },
+    {
+     "epoch": 18,
+     "last_batch_cost": 1.8262615656461366e-06,
+     "mean_cost": 6.835104533660895e-06
+    },
+    {
+     "epoch": 19,
+     "last_batch_cost": 1.7866370788377495e-08,
+     "mean_cost": 4.564837586767609e-07
+    },
+    {
+     "epoch": 20,
+     "last_batch_cost": 2.070315072155715e-09,
+     "mean_cost": -1.0540896364856327e-08
+    },
+    {
+     "epoch": 21,
+     "last_batch_cost": -1.930095352986605e-09,
+     "mean_cost": 1.770752502613937e-09
+    },
+    {
+     "epoch": 22,
+     "last_batch_cost": -1.7607284680254408e-08,
+     "mean_cost": -1.2496462268923523e-08
+    },
+    {
+     "epoch": 23,
+     "last_batch_cost": -1.9029878034482195e-08,
+     "mean_cost": -1.964431826256309e-08
+    },
+    {
+     "epoch": 24,
+     "last_batch_cost": -2.1058999633005727e-08,
+     "mean_cost": -2.0498018264659622e-08
+    },
+    {
+     "epoch": 25,
+     "last_batch_cost": -2.04802238779056e-08,
+     "mean_cost": -2.074591117732366e-08
+    },
+    {
+     "epoch": 26,
+     "last_batch_cost": -1.9770772824445615e-08,
+     "mean_cost": -2.074659744477278e-08
+    },
+    {
+     "epoch": 27,
+     "last_batch_cost": -2.0948636270112786e-08,
+     "mean_cost": -2.0406204791472565e-08
+    },
+    {
+     "epoch": 28,
+     "last_batch_cost": -2.1168944619454065e-08,
+     "mean_cost": -2.0708034416221098e-08
+    },
+    {
+     "epoch": 29,
+     "last_batch_cost": -2.2888731887604764e-08,
+     "mean_cost": -2.1025205761224937e-08
+    },
+    {
+     "epoch": 30,
+     "last_batch_cost": -1.9950355811815257e-08,
+     "mean_cost": -2.053315254543081e-08
+    },
+    {
+     "epoch": 31,
+     "last_batch_cost": -1.846043047870616e-08,
+     "mean_cost": -2.0522460418732902e-08
+    },
+    {
+     "epoch": 32,
+     "last_batch_cost": -1.921740358512558e-08,
+     "mean_cost": -2.050051301134316e-08
+    },
+    {
+     "epoch": 33,
+     "last_batch_cost": -2.1343782258265166e-08,
+     "mean_cost": -2.039370150569604e-08
+    },
+    {
+     "epoch": 34,
+     "last_batch_cost": -1.561982412856544e-08,
+     "mean_cost": -2.021130617838214e-08
+    },
+    {
+     "epoch": 35,
+     "last_batch_cost": -1.9883824681210526e-08,
+     "mean_cost": -2.0594773929901582e-08
+    },
+    {
+     "epoch": 36,
+     "last_batch_cost": -2.154067194060083e-08,
+     "mean_cost": -2.087720118548568e-08
+    },
+    {
+     "epoch": 37,
+     "last_batch_cost": -2.0303226011542107e-08,
+     "mean_cost": -2.0686303235347216e-08
+    },
+    {
+     "epoch": 38,
+     "last_batch_cost": -1.9662272587872565e-08,
+     "mean_cost": -2.0726788094648993e-08
+    },
+    {
+     "epoch": 39,
+     "last_batch_cost": -2.1620303364278114e-08,
+     "mean_cost": -2.1230936946047343e-08
+    },
+    {
+     "epoch": 40,
+     "last_batch_cost": -1.955195982339397e-08,
+     "mean_cost": -2.0722118550687423e-08
+    },
+    {
+     "epoch": 41,
+     "last_batch_cost": -2.2129607202270307e-08,
+     "mean_cost": -2.10396549698514e-08
+    },
+    {
+     "epoch": 42,
+     "last_batch_cost": -1.8047125960318766e-08,
+     "mean_cost": -2.0673464022060925e-08
+    },
+    {
+     "epoch": 43,
+     "last_batch_cost": -2.3556402545255038e-08,
+     "mean_cost": -2.0595820793495658e-08
+    },
+    {
+     "epoch": 44,
+     "last_batch_cost": -2.0510915221816363e-08,
+     "mean_cost": -2.049398673087226e-08
+    },
+    {
+     "epoch": 45,
+     "last_batch_cost": -2.036272261363159e-08,
+     "mean_cost": -2.0329737723638607e-08
+    },
+    {
+     "epoch": 46,
+     "last_batch_cost": -2.078231106095174e-08,
+     "mean_cost": -2.104200550376821e-08
+    },
+    {
+     "epoch": 47,
+     "last_batch_cost": -1.8386390604474556e-08,
+     "mean_cost": -2.0245510677641132e-08
+    },
+    {
+     "epoch": 48,
+     "last_batch_cost": -2.21871085726022e-08,
+     "mean_cost": -2.0779113960641556e-08
+    },
+    {
+     "epoch": 49,
+     "last_batch_cost": -2.086637762577226e-08,
+     "mean_cost": -2.0454978379939176e-08
+    }
+   ],
+   "final_cost": -2.086637762577226e-08,
+   "best_cost": -2.4197721631979974e-08,
+   "best_epoch": 29,
+   "keep_best": false,
+   "params": [
+    1.766037925538466,
+    0.9451695299370524,
+    3.408667464162752
+   ],
+   "param_divergence_across_ranks": 0.0,
+   "time_setup": 0.004422712000007323,
+   "time_train": 222.81688676000002,
+   "time_allreduce": 0.013107183001437761,
+   "gate_fidelity": 0.9999999999999998,
+   "time_eval": 0.0015234559999726116,
+   "time_total": 222.822958424,
+   "group_id": 0,
+   "finished_at": 445.382044854
+  }
+ ],
+ "metrics": {
+  "infidelity_moduli": -4.440892098500626e-16,
+  "infidelity_state": 8.881784197001252e-16,
+  "trace_distance": 4.2258846882013205e-15
+ },
+ "generated_state": [
+  [
+   0.04196257579064475,
+   0.7423708428871262
+  ],
+  [
+   0.4950148768061342,
+   0.2127117418597514
+  ],
+  [
+   -0.1136599663047895,
+   -0.21471650730213263
+  ],
+  [
+   0.28620682419407467,
+   -0.12610530447201265
+  ]
+ ],
+ "timing": {
+  "precompute": 0.000817012,
+  "training_makespan": 445.38209215300003,
+  "assembly": 0.0036581390000378633,
+  "total": 445.394113592,
+  "group_time_per_rank": [
+   445.382088285
+  ],
+  "wall_clock_train_start": 1792761495.5748138,
+  "wall_clock_train_end": 1792761940.9569063
+ },
+ "environment": {
+  "date": "2026-10-23T15:25:40",
+  "git_commit": "",
+  "git_dirty": false,
+  "python": "3.10.18",
+  "platform": "Linux-3.10.0-1160.76.1.el7.x86_64-x86_64-with-glibc2.17",
+  "processor": "x86_64",
+  "numpy": "2.2.6",
+  "pennylane": "0.42.3",
+  "mpi4py": "4.1.2",
+  "mpi_library": "Open MPI v4.1.8, package: Open MPI sti_calcolo@wn81 Distribution, ident: 4.1.8, repo rev: v4.1.8, Feb 04, 2025\u0000",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "hostnames": [
+   "wn98"
+  ],
+  "n_nodes": 1,
+  "nodes": {
+   "wn98": {
+    "hostname": "wn98",
+    "machine": "x86_64",
+    "kernel": "3.10.0-1160.76.1.el7.x86_64",
+    "logical_cpus": 32,
+    "cpu_model": "AMD EPYC 7282 16-Core Processor",
+    "sockets": 2,
+    "physical_cores": 32,
+    "threads_per_core": 1,
+    "cpu_max_ghz": 2.8,
+    "l3_cache": "16384K",
+    "numa_nodes": 2,
+    "memory_gb": 503.6,
+    "os": "CentOS Linux 7 (Core)",
+    "infiniband": [
+     {
+      "device": "mlx5_0",
+      "port": "1",
+      "rate": "100 Gb/sec (2X HDR)",
+      "state": "4: ACTIVE",
+      "link_layer": "InfiniBand"
+     }
+    ]
+   }
+  },
+  "rank_affinity": [
+   [
+    0
+   ]
+  ],
+  "slurm_nodes": {
+   "wn98": {
+    "CoresPerSocket": "16",
+    "CPUTot": "32",
+    "AvailableFeatures": "amd,epyc7002,infiniband",
+    "OS": "Linux",
+    "RealMemory": "512000",
+    "Sockets": "2",
+    "ThreadsPerCore": "1",
+    "Partitions": "mngt,cpu"
+   }
+  },
+  "slurm": {
+   "SLURM_JOB_START_TIME": "1792761488",
+   "SLURM_NODELIST": "wn98",
+   "SLURM_JOB_NAME": "Af_N2_P1",
+   "SLURM_TOPOLOGY_ADDR": "wn98",
+   "SLURM_NTASKS_PER_NODE": "1",
+   "SLURM_PRIO_PROCESS": "0",
+   "SLURM_JOB_QOS": "hpc monthly policy cpu_t",
+   "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+   "SLURM_ARRAY_JOB_ID": "2584732",
+   "SLURM_JOB_END_TIME": "1792891088",
+   "SLURM_NNODES": "1",
+   "SLURM_TRES_PER_TASK": "cpu:1",
+   "SLURM_JOBID": "2584732",
+   "SLURM_ARRAY_TASK_ID": "4",
+   "SLURM_NTASKS": "1",
+   "SLURM_TASKS_PER_NODE": "1",
+   "SLURM_ARRAY_TASK_COUNT": "5",
+   "SLURM_CONF": "/etc/slurm/slurm.conf",
+   "SLURM_JOB_ID": "2584732",
+   "SLURM_CPUS_PER_TASK": "1",
+   "SLURM_JOB_USER": "<user>",
+   "SLURM_ARRAY_TASK_MAX": "4",
+   "SLURM_JOB_UID": "99380639",
+   "SLURM_NODEID": "0",
+   "SLURM_SUBMIT_DIR": "/hpc/home/<user>",
+   "SLURM_TASK_PID": "20625",
+   "SLURM_NPROCS": "1",
+   "SLURM_CPUS_ON_NODE": "32",
+   "SLURM_PROCID": "0",
+   "SLURM_JOB_NODELIST": "wn98",
+   "SLURM_ARRAY_TASK_MIN": "0",
+   "SLURM_LOCALID": "0",
+   "SLURM_ARRAY_TASK_STEP": "1",
+   "SLURM_JOB_GID": "6002",
+   "SLURM_JOB_CPUS_PER_NODE": "32",
+   "SLURM_CLUSTER_NAME": "(null)",
+   "SLURM_GTIDS": "0",
+   "SLURM_SUBMIT_HOST": "ui01.hpc.unipr.it",
+   "SLURM_JOB_PARTITION": "cpu",
+   "SLURM_JOB_ACCOUNT": "t_2024_hpc_lmi",
+   "SLURM_JOB_NUM_NODES": "1",
+   "SLURM_SCRIPT_CONTEXT": "prolog_task",
+   "SLURM_MEM_PER_NODE": "32768"
+  }
+ }
+}

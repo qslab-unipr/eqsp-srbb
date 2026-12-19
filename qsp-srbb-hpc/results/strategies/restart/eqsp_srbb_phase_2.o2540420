@@ -1,0 +1,183 @@
+Running configs/state_config_phase_2.py, repetition 1
+Start: 2026-08-16 16:29:51
+Namespace(run_name='run_esperimento_2', epochs=50, batch_size=64, lr=0.01, opt='Adam', loss='fidelity', num_samples=1000, test_size=500, num_layer=1, only_test=False, device='sim', n_qubits=2, path='/hpc/home/<user>/dqsp_srbb/resultsNew/', state_config='configs/state_config_phase_2.py', rep_index=1, state=True, initial_state='zero')
+Device:  <default.qubit device (wires=2) at 0x7f440cb64040>
+
+=== TARGET STATE COMPONENTS ===
+|00>  amp=-5.285615e-02+8.161374e-03j   |amp|=5.348252e-02   phase=+2.988395 rad
+|01>  amp=-4.469355e-01-1.726872e-02j   |amp|=4.472690e-01   phase=-3.102974 rad
+|10>  amp=+6.019398e-01+6.139836e-01j   |amp|=8.598299e-01   phase=+0.795303 rad
+|11>  amp=+2.098734e-01-1.171999e-01j   |amp|=2.403803e-01   phase=-0.509294 rad
+
+=== THETA VECTOR FROM BST (FULL) ===
+[1.104 1.452 0.273]
+
+=== THETA VECTOR GROUPED BY LEVEL ===
+level 0: theta0 = +1.104e+00  (single Ry)
+level 1: thetas[1:2] (len=2) = [1.452 0.273]
+
+=== CLASSICAL PRECOMPUTATION: UCG (UCRy) levels for moduli ===
+
+--- Level l=1  [UCG (UCRy) on 2 qubits] ---
+b (len=4): [-1.452  1.452 -0.273  0.273]
+Level 1: Device Dimension=2, Data Length=4
+
+============================== Level l=2 [UCG on 2 qubits] ==============================
+Size b: 4 -> Matrix (4, 4)
+Determinant: 1.00000+0.00000j
+Matrix:
+[[0.119-0.993j 0.   +0.j    0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.119+0.993j 0.   +0.j    0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.963-0.269j 0.   +0.j   ]
+ [0.   +0.j    0.   +0.j    0.   +0.j    0.963+0.269j]]
+-> Calculated y_ideal for level 1. Processed samples: 1000
+
+============================== ALGEBRAIC VERIFICATION ==============================
+Level 2 ok=True stats={'max_abs': np.float64(1.1424249012861214e-16), 'max_fro': np.float64(1.5029293046017862e-16)}
+
+Target levels generation completed.
+MODULO TRAINING LEVEL:  2
+EPOCH: 0 | cost: 5.58715977e-01
+EPOCH: 1 | cost: 4.84036760e-01
+EPOCH: 2 | cost: 4.00853199e-01
+EPOCH: 3 | cost: 3.14154203e-01
+EPOCH: 4 | cost: 2.30847253e-01
+EPOCH: 5 | cost: 1.57533634e-01
+EPOCH: 6 | cost: 9.89538029e-02
+EPOCH: 7 | cost: 5.67217742e-02
+EPOCH: 8 | cost: 2.93861140e-02
+EPOCH: 9 | cost: 1.35970660e-02
+EPOCH: 10 | cost: 5.53138542e-03
+EPOCH: 11 | cost: 1.93494040e-03
+EPOCH: 12 | cost: 5.62634090e-04
+EPOCH: 13 | cost: 1.28514101e-04
+EPOCH: 14 | cost: 2.06682626e-05
+EPOCH: 15 | cost: 1.76180931e-06
+--- Controllo Epoca 15 | Gate Fidelity Attuale: 1.000000 ---
+EPOCH: 16 | cost: 1.38902966e-08
+EPOCH: 17 | cost: 2.52877797e-08
+EPOCH: 18 | cost: 2.66484355e-09
+EPOCH: 19 | cost: -1.73781597e-08
+EPOCH: 20 | cost: -2.03578992e-08
+EPOCH: 21 | cost: -2.05424866e-08
+EPOCH: 22 | cost: -2.00647199e-08
+EPOCH: 23 | cost: -2.05940603e-08
+EPOCH: 24 | cost: -2.09540371e-08
+EPOCH: 25 | cost: -2.00274770e-08
+EPOCH: 26 | cost: -2.02923913e-08
+EPOCH: 27 | cost: -2.05867891e-08
+EPOCH: 28 | cost: -2.09075363e-08
+EPOCH: 29 | cost: -2.05269920e-08
+EPOCH: 30 | cost: -2.01642200e-08
+EPOCH: 31 | cost: -2.09024102e-08
+EPOCH: 32 | cost: -2.01296915e-08
+EPOCH: 33 | cost: -2.04643179e-08
+EPOCH: 34 | cost: -2.08511584e-08
+EPOCH: 35 | cost: -2.04550325e-08
+EPOCH: 36 | cost: -2.05068233e-08
+EPOCH: 37 | cost: -2.07443284e-08
+EPOCH: 38 | cost: -2.06348306e-08
+EPOCH: 39 | cost: -2.04570954e-08
+EPOCH: 40 | cost: -2.00835642e-08
+EPOCH: 41 | cost: -2.08386363e-08
+EPOCH: 42 | cost: -2.04899913e-08
+EPOCH: 43 | cost: -2.08366791e-08
+EPOCH: 44 | cost: -2.05688002e-08
+EPOCH: 45 | cost: -2.03077676e-08
+EPOCH: 46 | cost: -2.07054688e-08
+EPOCH: 47 | cost: -2.04533512e-08
+EPOCH: 48 | cost: -2.09716236e-08
+EPOCH: 49 | cost: -2.02042419e-08
+Training completato. Generazione matrice e salvataggio file...
+Gate Fidelity (Z-factor vs U_ideal): 1.00000000
+
+============================== PHASE TRAINING ==============================
+Livello N=2 [Z-factor su 2 qubits]
+Circular mean phase g0: +2.453752656e+00
+Mean on b0, named mu: -0.840098628498859
+Total global phase (g0+mu) removed: 1.6136540272227724
+[explicit alpha] equivalent up to global phase? True
+
+Global-phase-invariant score = 1.0
+Estimated alpha = 1.6136540272227726
+Determinant SU_phase_target: 1.00000+0.00000j
+Evolving X_train to generate y_ideal_phase...
+Starting QNN training for the phase components...
+EPOCH: 0 | cost: 6.18402009e-01
+EPOCH: 1 | cost: 5.67032420e-01
+EPOCH: 2 | cost: 4.91945523e-01
+EPOCH: 3 | cost: 3.95091484e-01
+EPOCH: 4 | cost: 2.93868696e-01
+EPOCH: 5 | cost: 2.05393696e-01
+EPOCH: 6 | cost: 1.36837814e-01
+EPOCH: 7 | cost: 8.72768503e-02
+EPOCH: 8 | cost: 5.35199308e-02
+EPOCH: 9 | cost: 3.15627022e-02
+EPOCH: 10 | cost: 1.77011172e-02
+EPOCH: 11 | cost: 9.29491163e-03
+EPOCH: 12 | cost: 4.50386301e-03
+EPOCH: 13 | cost: 1.98622540e-03
+EPOCH: 14 | cost: 7.84190809e-04
+EPOCH: 15 | cost: 2.71027806e-04
+--- Controllo Epoca 15 | Gate Fidelity Attuale: 0.999913 ---
+EPOCH: 16 | cost: 7.93775697e-05
+EPOCH: 17 | cost: 1.87103856e-05
+EPOCH: 18 | cost: 3.22184723e-06
+EPOCH: 19 | cost: 3.10709939e-07
+EPOCH: 20 | cost: -1.18549939e-08
+EPOCH: 21 | cost: -1.70209288e-08
+EPOCH: 22 | cost: -1.79277366e-08
+EPOCH: 23 | cost: -2.01674899e-08
+EPOCH: 24 | cost: -2.06624966e-08
+EPOCH: 25 | cost: -2.05183662e-08
+EPOCH: 26 | cost: -2.09454959e-08
+EPOCH: 27 | cost: -2.05377931e-08
+EPOCH: 28 | cost: -2.07831042e-08
+EPOCH: 29 | cost: -2.01161352e-08
+EPOCH: 30 | cost: -2.02498461e-08
+EPOCH: 31 | cost: -2.04124279e-08
+EPOCH: 32 | cost: -2.01695387e-08
+EPOCH: 33 | cost: -2.08557038e-08
+EPOCH: 34 | cost: -2.06795404e-08
+EPOCH: 35 | cost: -2.03988232e-08
+EPOCH: 36 | cost: -2.09177010e-08
+EPOCH: 37 | cost: -2.08548173e-08
+EPOCH: 38 | cost: -2.05765468e-08
+EPOCH: 39 | cost: -2.04529113e-08
+EPOCH: 40 | cost: -2.05224501e-08
+EPOCH: 41 | cost: -1.97676720e-08
+EPOCH: 42 | cost: -2.07240816e-08
+EPOCH: 43 | cost: -2.04045067e-08
+EPOCH: 44 | cost: -2.10906013e-08
+EPOCH: 45 | cost: -2.06385098e-08
+EPOCH: 46 | cost: -2.07829264e-08
+EPOCH: 47 | cost: -2.01329947e-08
+EPOCH: 48 | cost: -2.03913966e-08
+EPOCH: 49 | cost: -2.05362328e-08
+Training completato. Generazione matrice e salvataggio file...
+ 
+Gate Fidelity (Phase Z-factor vs SU_phase_target): 1.00000000
+Global phase (1.61365 rad) restored in U_approx_phase.
+
+============================== FINAL EVALUATION METRICS ==============================
+1 - fidelity_moduli (amplitude-only error): 2.2204460492503131e-16
+1 - total fidelity (complex state error): 8.8817841970012523e-16
+Phase-aligned L2 error = 8.061e-15
+Phase-aligned Linf error = 6.418e-15
+TVD(probs) = 4.508e-16
+Weighted phase RMS = 7.885e-15
+
+============================== DENSITY MATRIX VERIFICATION ==============================
+Trace Rho: (0.9999999999999997+2.1879851078444465e-17j)
+Trace Sigma: (0.9999999999999997-1.9203096742226494e-17j)
+ρ == ρ^2: True
+σ == σ^2: True
+
+============================== TRACE DISTANCE ==============================
+Trace Distance Error (Our): 1.61427652e-14
+Trace Distance Error (PennyLane): 8.05027266e-15
+
+================================================================================
+EQSP-SRBB circuit (MODULUS + PHASE)
+================================================================================
+Elapsed: 0h 7m 38s

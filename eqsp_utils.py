@@ -492,11 +492,11 @@ def b_from_state_phases_mean(unit_vector: np.ndarray, eps: float = 1e-14) -> tup
     #b = wrap_to_pi(b)
     #print(b)
     #print(f"Vector of known terms after -mu, named b1: {b1}")
-    alpha_total = g0 + mu              # fase globale complessiva rimossa
+    alpha_total = g0 + mu              # total global phase removed
     #print(f"Total global phase (g0+mu) removed: {alpha_total}")
 
     #diag_equivalence_checks(phi, b1, alpha=alpha_total, label="explicit alpha")
-    # e volendo anche la stima automatica (robusta a wrap / rumore):
+    # optionally, also the automatic estimate (robust to wrapping / noise):
     #diag_equivalence_checks(phi, b1, alpha=None, label="estimated alpha")
 
     return b1.astype(float), g0, alpha_total
@@ -504,22 +504,22 @@ def b_from_state_phases_mean(unit_vector: np.ndarray, eps: float = 1e-14) -> tup
 
 def diag_equivalence_checks(phi, b_final, alpha=None, eps=1e-12, label=""):
     """
-    phi: fasi originali (float), qualunque range
-    b_final: fasi finali che passi al solver (float)
-    alpha: fase globale totale rimossa (se la conosci). Se None, viene stimata.
+    phi: original phases (float), any range
+    b_final: final phases passed to the solver (float)
+    alpha: total global phase removed (if known). If None, it is estimated.
     """
 
-    D_target = np.exp(1j * phi)       # diag target (come vettore complesso)
+    D_target = np.exp(1j * phi)       # target diagonal (as a complex vector)
     #print(f"\nD_target: {D_target}")
-    D_out    = np.exp(1j * b_final)   # diag prodotta dal tuo schema (senza global phase)
+    D_out    = np.exp(1j * b_final)   # diagonal produced by the scheme (without global phase)
     #print(f"D_out: {D_out}")
 
-    # (A) Se non mi dai alpha, lo stimo nel modo più pulito:
-    # voglio minimizzare || D_out - e^{-i alpha} D_target ||
+    # (A) If alpha is not given, estimate it:
+    # minimize || D_out - e^{-i alpha} D_target ||
     # alpha = arg( sum_k D_out_k * conj(D_target_k) )
     if alpha is None:
         z = np.vdot(D_target, D_out)  # = sum conj(D_target)*D_out
-        alpha = -np.angle(z)          # perché voglio e^{-i alpha} D_target ≈ D_out
+        alpha = -np.angle(z)          # so that e^{-i alpha} D_target ≈ D_out
 
     #print(f"Global phase to build D_corr: {alpha} -> must correspond to go+mu")
 
@@ -533,7 +533,7 @@ def diag_equivalence_checks(phi, b_final, alpha=None, eps=1e-12, label=""):
     #print(f"[{label}] max|D_out - D_corr| = {err_inf:.3e}")
     #print(f"[{label}] rms|D_out - D_corr| = {err_rms:.3e}")
 
-    # Extra: fase residua per componente (dovrebbe essere ~0 dopo correzione globale)
+    # Extra: residual phase per component (should be ~0 after the global correction)
     residual = np.angle(D_out * np.conj(D_corr))  # arg( D_out / D_corr )
     residual = wrap_to_pi(residual)
     #print(f"\n[{label}] residual phase stats (rad): "f"max={np.max(np.abs(residual)):.3e}, mean={np.mean(residual):+.3e}")
@@ -548,7 +548,7 @@ def diag_equivalence_checks(phi, b_final, alpha=None, eps=1e-12, label=""):
     return alpha, err_inf, residual
 
 def check_overlap(D_target, D_out):
-    # entrambi sono vettori complessi con |component|=1
+    # both are complex vectors with |component|=1
     ov = np.vdot(D_target, D_out)          # sum conj(D_target)*D_out
     score = np.abs(ov) / len(D_target)     # in [0,1]
     return score, ov
