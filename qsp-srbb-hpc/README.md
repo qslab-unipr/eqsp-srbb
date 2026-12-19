@@ -158,19 +158,27 @@ limit the cores of a job). Their usage is in the header of each script.
 
 ### 3. Joint experiments
 
-Vectorized kernel on 32 cores, all the strategies with and without `--keep_best`, moduli + phases, 5 repetitions:
+Vectorized kernel on 32 cores, moduli + phases, 5 repetitions. *N* = 2..10: all the strategies with and without
+`--keep_best` (60 jobs per *N*); *N* = 11, 12: `plateau` and `cosine` only (20 jobs per *N*):
 
 ```bash
-QUBITS=4 REPS=1 LIMIT=00:20:00 bash experiments/joint/submit_joint.sh     # check, 12 short jobs
-bash experiments/joint/submit_joint.sh                                    # N = 6, 8, 10
+QUBITS=4 REPS=1 LIMIT=00:20:00 bash experiments/joint/submit_joint.sh     # check, 12 short jobs (then remove them)
+QUBITS="2 3 4 5 6 7 8" bash experiments/joint/submit_joint.sh
+QUBITS=9 MEM=64G bash experiments/joint/submit_joint.sh
+ACCOUNT=g_qslab QOS=cpu_g QUBITS=10 bash experiments/joint/submit_joint.sh
+QUBITS=11 STRATEGIES="plateau cosine" MEM=64G bash experiments/joint/submit_joint.sh
+QUBITS=12 STRATEGIES="plateau cosine" MEM=128000M LIMIT=12:00:00 bash experiments/joint/submit_joint.sh
 python -m qsp_hpc.collect results_hpc/jointf_N8                           # summary of one N
 ```
 
-The full set is 180 jobs. `gd_switch` ends with full-batch steps, which need about 5 GB per rank at 10 qubits: the script
-requests 200 GB for those jobs, and `ACCOUNT` and `QOS` select an account that allows it, if the default one does not.
+Run each line once: a second submission adds a second copy of every repetition to the same folder. `gd_switch` ends with
+full-batch steps: at 10 qubits a job used 102 GB, so the script requests 200 GB for `gd_switch` with *N* ≥ 10, and
+`ACCOUNT` and `QOS` select an account that allows it, if the default one does not. At 11 and 12 qubits `gd_switch` would
+need about 0.4 and 1.6 TB (estimate), and it was not run; neither were `none` (identical to `campA2f` and `keepbestf`,
+see below), `restart` and `curriculum`. With the limits above, the whole set takes about 150 node-hours.
 
-The runs with `--strategy none --keep_best False` are the distributed baseline and have the same target states as
-`campA2f`. Reference results of the joint experiments are not included yet.
+The runs with `--strategy none` have the same target states as `campA2f` (`--keep_best False`) and `keepbestf_N<N>_p0`
+(`--keep_best True`) and give the same results, up to 5e-16 in the trace distance.
 
 ## Reading the results
 
@@ -207,6 +215,7 @@ printed them in that language when the runs were made.
 | `results/distributed/camp{A,Af}_N<N>/` | *N* = 2..10, 32 cores; `campAf` also 1 core (*N* = 2..8) and 64, 96, 192 cores (*N* = 8, 10) |
 | `results/distributed/camp{A2,A2f}_N<N>/` | *N* = 2..12, 32 cores; `campA2f_N12` also 64, 96, 192 cores |
 | `results/distributed/keepbest{,f}_N<N>_p{0,5}/` | sets `B` and `Bf`, *N* = 2..12, 32 cores |
+| `results/joint/jointf_N<N>/` | joint experiments, 60 runs per *N* = 2..10, 20 per *N* = 11, 12 |
 
 Some runs of the strategies have no final result or no run time: see [Known issues](#known-issues). The original kernel
 did not finish within 48 h with 11 qubits and needs more than 500 GB with 12, so `campA` and `campAf` stop at *N* = 10.
@@ -233,7 +242,28 @@ The following medians can be used to check a reproduction.
 | 8 | 3.1e-3 | 3.9e-11 | 6.7e-8 | 1.4e-3 | 4.5e-3 | 3.0e-3 | 3.1e-3 | 2.2e-9 |
 
 The columns from sequential to `restart` are medians over the logs with a final result (at most 30 random states), the
-last two over 5 states.
+last two over 5 states. The `cosine` logs were produced by an earlier version of `strategies/cosine.py`, which is not in
+this repository: the current script, which creates a new Adam optimizer at every epoch, gives about 1e-5 (see the joint
+results below, which use the same schedule).
+
+**Joint experiments, median trace distance** over 5 states (32 cores; kb: `--keep_best True`):
+
+| *N* | `none` | `plateau` | `gd_switch` | `curriculum` | `restart` | `cosine` | `none` + kb | `plateau` + kb | time, `none` |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 1.2e-14 | 5.8e-10 | 1.2e-14 | 8.0e-16 | 6.4e-15 | 1.7e-6 | 3.8e-10 | 8.1e-10 | 3 s |
+| 3 | 9.1e-15 | 2.1e-9 | 9.1e-15 | 9.5e-16 | 2.1e-15 | 2.8e-6 | 3.9e-12 | 6.0e-9 | 6 s |
+| 4 | 1.7e-15 | 3.8e-9 | 1.7e-15 | 3.0e-4 | 1.7e-15 | 5.2e-6 | 4.9e-10 | 8.6e-9 | 12 s |
+| 5 | 2.6e-15 | 1.2e-8 | 2.6e-15 | 6.0e-4 | 2.6e-15 | 9.4e-6 | 1.2e-9 | 1.4e-8 | 26 s |
+| 6 | 5.3e-4 | 2.7e-8 | 7.6e-14 | 1.8e-3 | 5.3e-4 | 1.1e-5 | 1.7e-9 | 2.2e-8 | 56 s |
+| 7 | 1.2e-3 | 4.0e-8 | 1.7e-13 | 2.5e-3 | 1.2e-3 | 2.4e-5 | 4.9e-10 | 3.3e-8 | 120 s |
+| 8 | 3.1e-3 | 6.6e-8 | 1.1e-3 | 4.2e-3 | 3.1e-3 | 2.9e-5 | 2.2e-9 | 5.2e-8 | 263 s |
+| 9 | 5.3e-3 | 1.0e-7 | 2.9e-3 | 6.7e-3 | 5.3e-3 | 3.6e-5 | 5.6e-9 | 7.2e-8 | 622 s |
+| 10 | 9.1e-3 | 1.2e-7 | 6.0e-3 | 1.1e-2 | 9.1e-3 | 6.9e-5 | 2.6e-8 | 1.1e-7 | 1577 s |
+| 11 | 1.4e-2\* | 1.6e-7 | | | | 1.1e-4 | 1.8e-7\* | 1.6e-7 | 1.2 h |
+| 12 | 2.0e-2\* | 2.2e-7 | | | | 1.2e-4 | 2.3e-6\* | 2.1e-7 | 2.8 h |
+
+\* from `campA2f` and `keepbestf_N<N>_p0`, the same problems as the joint runs. The training time is about the same for
+all the strategies except `gd_switch` (11-18% shorter from 6 qubits) and `curriculum` (up to 3.7 times longer at 10 qubits).
 
 ## Options
 
